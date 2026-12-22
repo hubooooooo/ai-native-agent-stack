@@ -1,0 +1,3776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="面向 AI Coding 学习者与前端开发者的 AI-Native 开源前端选用与一键复用平台：直连 302 个高星活跃开源项目，一键复制 AI 复刻 Prompt、核心组件源码、Design Tokens 色卡与快速启动命令。" />
+  <meta property="og:title" content="Specimen · AI-Native 前端开源组件与界面复用库" />
+  <meta property="og:description" content="挑中喜欢的开源前端界面，一键复制 AI 复刻提示词、真实组件源码、CSS/Tailwind 主题色卡与本地启动命令。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111110'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h14' stroke='%23fafaf9' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Specimen · AI-Native 前端开源组件与界面复用库</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-subtle: #efeee9;
+      --surface-hover: #e7e5de;
+      --surface-glass: rgba(246, 245, 241, 0.86);
+      --dock-bg: rgba(17, 17, 16, 0.92);
+      --dock-text: #fafaf9;
+      --dock-muted: rgba(250, 250, 249, 0.68);
+      --dock-border: rgba(255, 255, 255, 0.13);
+      --ink: #111110;
+      --ink-secondary: #555450;
+      --ink-tertiary: #686762;
+      --hairline: rgba(17, 17, 16, 0.085);
+      --hairline-strong: rgba(17, 17, 16, 0.17);
+
+      --green: #0b7d58;
+      --green-ink: #096648;
+      --green-bg: rgba(11, 125, 88, 0.1);
+      --green-border: rgba(11, 125, 88, 0.24);
+
+      --yellow: #945608;
+      --yellow-ink: #7c4706;
+      --yellow-bg: rgba(201, 122, 22, 0.12);
+      --yellow-border: rgba(201, 122, 22, 0.28);
+
+      --red: #b3322f;
+      --red-ink: #9c2724;
+      --red-bg: rgba(200, 62, 59, 0.1);
+      --red-border: rgba(200, 62, 59, 0.25);
+
+      --blue: #1d5bd6;
+      --blue-bg: rgba(29, 91, 214, 0.1);
+      --blue-border: rgba(29, 91, 214, 0.24);
+
+      --fav: #c27803;
+      --fav-bg: rgba(245, 158, 11, 0.15);
+
+      --frame-bg: #ebeae4;
+      --code-bg: #161614;
+      --code-ink: #ebe9e2;
+      --shadow-sm: 0 1px 2px rgba(17, 17, 16, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 17, 16, 0.08), 0 1px 3px rgba(17, 17, 16, 0.05);
+      --shadow-dock: 0 16px 40px rgba(17, 17, 16, 0.24), 0 2px 6px rgba(17, 17, 16, 0.12);
+      --cols: 3;
+    }
+
+    [data-theme="dark"] {
+      --bg: #131311;
+      --surface: #1c1c19;
+      --surface-subtle: #252521;
+      --surface-hover: #2f2f2a;
+      --surface-glass: rgba(19, 19, 17, 0.86);
+      --ink: #f3f2ed;
+      --ink-secondary: #b7b5ad;
+      --ink-tertiary: #9c9a91;
+      --hairline: rgba(243, 242, 237, 0.09);
+      --hairline-strong: rgba(243, 242, 237, 0.18);
+
+      --green-ink: #52d6a8;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.3);
+
+      --yellow-ink: #f0b254;
+      --yellow-bg: rgba(245, 158, 11, 0.14);
+      --yellow-border: rgba(245, 158, 11, 0.3);
+
+      --red-ink: #f48a87;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.3);
+
+      --blue: #6aa1ff;
+      --blue-bg: rgba(96, 165, 250, 0.15);
+      --blue-border: rgba(96, 165, 250, 0.3);
+
+      --fav: #fbbf24;
+      --fav-bg: rgba(251, 191, 36, 0.16);
+
+      --frame-bg: #22221e;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; }
+
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--hairline-strong);
+      background: var(--surface);
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: background .14s ease, border-color .14s ease;
+    }
+    input[type="radio"] { border-radius: 50%; }
+    input[type="checkbox"]:hover,
+    input[type="radio"]:hover { border-color: var(--ink); }
+    input[type="checkbox"]:checked,
+    input[type="radio"]:checked { background: var(--ink); border-color: var(--ink); }
+    input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5.5px;
+      top: 1.5px;
+      width: 4px;
+      height: 8.5px;
+      border-right: 2px solid var(--bg);
+      border-bottom: 2px solid var(--bg);
+      transform: rotate(45deg);
+    }
+    input[type="radio"]:checked::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 38px;
+      padding: 4px 2px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================================
+       STICKY HEADER & MULTI-DIMENSIONAL STUDENT FILTER BAR
+    ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 11px 24px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topbar-inner {
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 720;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--hairline-strong);
+      flex-shrink: 0;
+    }
+    .brand-meta {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all .14s ease;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { color: var(--ink); background: var(--surface-subtle); }
+    .icon-btn.active { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+    .icon-btn:disabled { opacity: .42; cursor: default; }
+    .icon-btn:disabled:hover { color: var(--ink-secondary); background: var(--surface); }
+
+    .ic-moon { display: none; }
+    [data-theme="dark"] .ic-sun { display: none; }
+    [data-theme="dark"] .ic-moon { display: inline-block; }
+
+    .only-narrow { display: none; }
+    .filter-group { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+    .search-sort-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .cat-nav {
+      display: flex;
+      gap: 3px;
+      padding: 3.5px;
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      width: fit-content;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: none;
+      background: none;
+      padding: 5px 11px;
+      border-radius: 6.5px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all .12s ease;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 650;
+      box-shadow: var(--shadow-sm);
+    }
+    .seg-cnt {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-tertiary);
+      margin-left: 3px;
+    }
+
+    .intent-wrap {
+      flex: 1 1 280px;
+      min-width: 210px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .intent-box {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .intent-box svg {
+      position: absolute;
+      left: 11px;
+      color: var(--ink-tertiary);
+      pointer-events: none;
+    }
+    .intent-box input {
+      width: 100%;
+      min-width: 0;
+      height: 33px;
+      border-radius: 9px;
+      padding: 0 12px 0 32px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      transition: border-color .14s ease;
+    }
+    .intent-box input:focus { border-color: var(--ink); }
+    .intent-box input::placeholder { color: var(--ink-tertiary); }
+
+    select {
+      height: 33px;
+      border-radius: 9px;
+      padding: 0 32px 0 11px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 11px;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      background: no-repeat center / 11px 11px
+        url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555450' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    [data-theme="dark"] .select-wrap::after {
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7b5ad' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    .facet-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .facet-label {
+      font-size: 11.5px;
+      font-weight: 620;
+      color: var(--ink-tertiary);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    .facet-btn {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 560;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .12s ease;
+    }
+    .facet-btn:hover { color: var(--ink); border-color: var(--ink); }
+    .facet-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 640;
+    }
+    .facet-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .prompt-suggestions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .suggest-chip {
+      border: 1px dashed var(--hairline-strong);
+      background: transparent;
+      border-radius: 999px;
+      padding: 3.5px 11px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all .12s ease;
+      white-space: nowrap;
+    }
+    .suggest-chip:hover { color: var(--ink); border-color: var(--ink); background: var(--surface); }
+    .token-pill {
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    /* =====================================================================
+       MAIN STUDENT PROJECT GRID & CARDS
+    ===================================================================== */
+    .canvas {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 22px 18px;
+    }
+    @media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+    .specimen {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 15px;
+      overflow: hidden;
+      min-width: 0;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .specimen:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--hairline-strong);
+    }
+
+    .frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--frame-bg);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    /* Stretched accessible button inside .frame: sole focusable open target, siblings float above */
+    .frame-hit {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border: none;
+      background: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+    .frame-hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding: 8px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .media-chip {
+      font-size: 10.5px;
+      font-weight: 640;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(17, 17, 16, 0.62);
+      color: #fafaf9;
+      backdrop-filter: blur(6px);
+      font-variant-numeric: tabular-nums;
+    }
+    .media-chip.gif { background: rgba(126, 34, 206, 0.82); }
+
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 650;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .status-pill.fav { background: rgba(194, 120, 3, 0.9); color: #fff; }
+    .status-pill.compare { background: rgba(29, 91, 214, 0.9); color: #fff; }
+
+    .hover-actions {
+      position: absolute;
+      right: 8px;
+      bottom: 16px;
+      z-index: 3;
+      display: flex;
+      gap: 5px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+    }
+    .frame:hover .hover-actions,
+    .frame:focus-within .hover-actions {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity .16s ease, transform .16s ease, visibility 0s;
+    }
+    @media (hover: none) {
+      .hover-actions { opacity: 1; visibility: visible; transform: none; transition: none; }
+    }
+    .ha-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 640;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(17, 17, 16, 0.68);
+      color: #fafaf9;
+      backdrop-filter: blur(8px);
+      transition: all .12s ease;
+    }
+    .ha-btn:hover { background: rgba(17, 17, 16, 0.9); }
+    .ha-btn.active-fav { background: #c27803; border-color: #f59e0b; color: #fff; }
+    .ha-btn.active-compare { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .scrub-bar {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 7px;
+      z-index: 2;
+      display: flex;
+      gap: 3px;
+      height: 10px;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    .scrub-seg {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.36);
+      transition: all .14s ease;
+    }
+    .scrub-seg.active { height: 5.5px; background: #fff; }
+
+    /* Intentional Code Blueprint Card when a project has 0 screenshots */
+    .frame-blueprint {
+      width: 100%;
+      height: 100%;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, var(--surface-subtle), var(--frame-bg));
+      color: var(--ink-secondary);
+      pointer-events: none;
+    }
+    .bp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--ink-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .bp-files {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .bp-file {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .caption-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .caption-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .caption-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .caption-role {
+      font-size: 10.5px;
+      font-weight: 580;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border-radius: 5px;
+      padding: 1.5px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .caption-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 640;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lic-badge.green { background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-border); }
+    .lic-badge.yellow { background: var(--yellow-bg); color: var(--yellow-ink); border: 1px solid var(--yellow-border); }
+    .lic-badge.red { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-border); }
+    .lic-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .lic-badge.green .lic-dot { background: var(--green); }
+    .lic-badge.yellow .lic-dot { background: var(--yellow); }
+    .lic-badge.red .lic-dot { background: var(--red); }
+
+    .caption-summary {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 36px;
+    }
+
+    .card-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stack-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .stack-pill {
+      font-size: 10.5px;
+      font-weight: 580;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border-radius: 6px;
+      padding: 2.5px 7px;
+      white-space: nowrap;
+    }
+    .asset-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mini-palette {
+      display: inline-flex;
+      align-items: center;
+    }
+    .mini-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--hairline-strong);
+      margin-left: -3px;
+      display: inline-block;
+    }
+    .mini-dot:first-child { margin-left: 0; }
+
+    .quick-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 5px 8px 5px 10px;
+    }
+    .quick-cmd code {
+      font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .quick-cmd button {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 6px;
+      padding: 2.5px 8px;
+      font-size: 10.5px;
+      font-weight: 620;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .quick-cmd button:hover { color: var(--ink); border-color: var(--ink); }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-btn {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 630;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all .13s ease;
+    }
+    .card-btn:hover { background: var(--surface-subtle); }
+    .card-btn.primary {
+      flex: 1;
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .card-btn.primary:hover { opacity: 0.88; }
+
+    .load-more-bar {
+      margin: 26px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-tertiary);
+      font-size: 12.5px;
+    }
+
+    /* =====================================================================
+       FOOTER & KEYBOARD SHORTCUTS LEGEND
+    ===================================================================== */
+    .canvas-foot {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 8px 24px 118px;
+    }
+    .key-legend {
+      margin: 20px auto 0;
+      max-width: 480px;
+      padding: 18px 22px 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+    }
+    .key-legend-title {
+      margin: 0 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--ink);
+    }
+    .key-legend-group {
+      margin: 14px 0 3px;
+      padding-top: 11px;
+      border-top: 1px solid var(--hairline);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+    }
+    .key-legend-title + .key-legend-group { border-top: none; padding-top: 0; margin-top: 8px; }
+    .key-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .key-cell { display: flex; gap: 4px; align-items: center; }
+    .key-act { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.4; }
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 7px;
+      border: 1px solid var(--hairline-strong);
+      border-bottom-width: 2.5px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font: 650 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .grid-hint {
+      margin: 18px 0 0;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       FLOATING STUDENT TOOLKIT DOCK
+    ===================================================================== */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--dock-bg);
+      border: 1px solid var(--dock-border);
+      border-radius: 16px;
+      padding: 6px 7px;
+      box-shadow: var(--shadow-dock);
+      backdrop-filter: blur(14px);
+      max-width: calc(100vw - 16px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    .dock::-webkit-scrollbar { display: none; }
+    .dock-sep { width: 1px; height: 18px; background: var(--dock-border); margin: 0 3px; flex-shrink: 0; }
+    .dock-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--dock-muted);
+      transition: all .14s ease;
+      white-space: nowrap;
+    }
+    .dock-btn:hover { color: var(--dock-text); }
+    .dock-btn.active { background: rgba(255, 255, 255, 0.15); color: var(--dock-text); }
+    .dock-btn.primary { background: #fafaf9; color: #111110; }
+    .dock-btn.primary:hover { opacity: 0.9; }
+    .dock-badge {
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      padding: 0 5px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .dock-badge.fav { background: #d97706; }
+
+    /* =====================================================================
+       SPLIT DETAIL & 5-WAY CODE REUSE WORKBENCH
+    ===================================================================== */
+    .stage-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+    }
+    .stage-overlay.open { display: flex; }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 11px 20px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      z-index: 2;
+    }
+    .stage-body { flex: 1; min-height: 0; display: flex; }
+    .stage-viewport {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px 22px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .stage-canvas {
+      flex: 1;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--frame-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .stage-canvas img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .stage-filmstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; flex-shrink: 0; }
+    .film-thumb {
+      width: 112px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface);
+      padding: 0;
+      cursor: pointer;
+      transition: all .14s ease;
+    }
+    .film-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
+    .film-thumb .film-cap { font-size: 10px; color: var(--ink-secondary); padding: 3px 7px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .film-thumb.active { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+
+    .stage-inspector {
+      width: 440px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 20px 20px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .stage-body { flex-direction: column; overflow-y: auto; }
+      .stage-viewport { flex: none; height: 50vh; min-height: 300px; }
+      .stage-inspector {
+        width: 100%;
+        flex-shrink: 0;
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+        overflow-y: visible;
+      }
+    }
+
+    .ins-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      margin-bottom: 6px;
+    }
+    .ins-title { font-size: 21px; font-weight: 720; letter-spacing: -0.02em; margin: 0 0 5px; overflow-wrap: anywhere; }
+    .ins-sub { font-size: 12px; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .ins-summary { margin: 10px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--ink); }
+    .ins-desc { margin: 5px 0 0; font-size: 12px; line-height: 1.56; color: var(--ink-secondary); }
+
+    .action-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .studio-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 630;
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all .14s ease;
+    }
+    .studio-btn:hover { background: var(--surface-subtle); }
+    .studio-btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .studio-btn.solid:hover { opacity: 0.88; }
+    label.studio-btn:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Reuse Modules */
+    .reuse-panel { display: flex; flex-direction: column; gap: 12px; }
+    #reuseBody { display: flex; flex-direction: column; gap: 12px; }
+    .reuse-box {
+      border: 1px solid var(--hairline);
+      border-radius: 11px;
+      padding: 12px 13px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .reuse-title {
+      font-size: 12.5px;
+      font-weight: 680;
+      color: var(--ink);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .reuse-sub { font-size: 11.5px; color: var(--ink-tertiary); line-height: 1.52; margin: 0; }
+
+    .lic-guide {
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .lic-guide.green { background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-border); }
+    .lic-guide.yellow { background: var(--yellow-bg); color: var(--yellow-ink); border: 1px solid var(--yellow-border); }
+    .lic-guide.red { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-border); }
+
+    .prompt-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 3.5px;
+      border-radius: 9px;
+    }
+    .ptab {
+      border: none;
+      background: none;
+      padding: 6px 6px;
+      border-radius: 6.5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: all .12s ease;
+    }
+    .ptab:hover { color: var(--ink); }
+    .ptab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reuse-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+    .reuse-cmd code {
+      font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink);
+      word-break: break-all;
+      flex: 1;
+    }
+    .reuse-cmd button {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 3.5px 9px;
+      font-size: 11px;
+      font-weight: 620;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .reuse-cmd button:hover { color: var(--ink); border-color: var(--ink); }
+
+    .reuse-sw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .reuse-sw {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      min-width: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .12s ease;
+    }
+    .reuse-sw:hover { border-color: var(--ink); }
+    .reuse-sw i {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline-strong);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .reuse-sw b {
+      font-weight: 600;
+      color: var(--ink);
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reuse-file { border-top: 1px solid var(--hairline); padding: 8px 0; }
+    .reuse-file:first-of-type { border-top: none; padding-top: 2px; }
+    .reuse-file-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+    .reuse-file-head .caret { flex-shrink: 0; transition: transform .15s ease; color: var(--ink-tertiary); }
+    .reuse-file-head[aria-expanded="true"] .caret { transform: rotate(90deg); }
+    .reuse-file-name {
+      font-size: 12px;
+      font-weight: 620;
+      color: var(--ink);
+      font-family: ui-monospace, Menlo, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .kind-tag {
+      font-size: 10px;
+      font-weight: 620;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+    .kind-tag.web { background: var(--blue-bg); color: var(--blue); }
+    .reuse-file-meta { font-size: 10.5px; color: var(--ink-tertiary); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+    .reuse-src {
+      display: none;
+      margin-top: 8px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 9px;
+      padding: 11px;
+      font: 11px/1.58 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: auto;
+      max-height: 280px;
+    }
+    .reuse-src.code-nowrap { white-space: pre; word-break: normal; }
+    .reuse-src.open { display: block; }
+    .reuse-actions { display: none; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+    .reuse-actions.open { display: flex; }
+    .reuse-actions .studio-btn { height: 28px; font-size: 11px; padding: 0 10px; }
+
+    .reuse-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .reuse-chip {
+      font-size: 11px;
+      font-weight: 580;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    /* =====================================================================
+       SIDE-BY-SIDE COMPARE MATRIX & EXPORT SHEET
+    ===================================================================== */
+    .compare-grid {
+      flex: 1;
+      min-height: 0;
+      padding: 20px 24px 80px;
+      display: grid;
+      gap: 18px;
+      align-items: start;
+      grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
+      overflow-y: auto;
+    }
+    @media (max-width: 1180px) { .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px)  { .compare-grid { grid-template-columns: 1fr; } }
+
+    .cmp-col {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .cmp-shot {
+      aspect-ratio: 16 / 10;
+      background: var(--frame-bg);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .cmp-shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    .cmp-meta { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17, 17, 16, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: min(560px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-dock);
+    }
+    .sheet-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--hairline);
+      border-radius: 11px;
+      padding: 13px 14px;
+    }
+    .sheet-item > div:first-child { min-width: 0; flex: 1; }
+    .sheet-item h3 { margin: 0 0 3px; font-size: 13.5px; font-weight: 660; }
+    .sheet-item p { margin: 0; font-size: 12px; color: var(--ink-secondary); line-height: 1.5; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 90;
+      background: var(--dock-bg);
+      color: var(--dock-text);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .2s ease;
+      box-shadow: var(--shadow-dock);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =====================================================================
+       RESPONSIVE & TOUCH TARGET ERGONOMICS (44px WCAG / HIG)
+    ===================================================================== */
+    @media (max-width: 768px) {
+      .topbar { padding: 8px 12px 10px; }
+      .brand-meta, .brand-divider { display: none; }
+      .canvas { padding: 16px 12px 24px; }
+      .canvas-foot { padding: 8px 12px 118px; }
+      .only-narrow { display: inline-flex; }
+      .filter-group.collapsed { display: none; }
+
+      .cat-nav, .facet-row, .prompt-suggestions {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .cat-nav::-webkit-scrollbar,
+      .facet-row::-webkit-scrollbar,
+      .prompt-suggestions::-webkit-scrollbar { display: none; }
+      .seg-btn, .facet-btn, .suggest-chip { flex: 0 0 auto; }
+      .brand-title { font-size: 13.5px; }
+      .toolbar { gap: 4px; }
+    }
+
+    @media (max-width: 768px), (hover: none) {
+      .ha-btn { height: 44px; min-width: 44px; padding: 0 12px; font-size: 12px; }
+      .seg-btn { min-height: 44px; padding: 10px 14px; font-size: 12.5px; }
+      .facet-btn { height: 44px; padding: 0 14px; font-size: 12px; }
+      .icon-btn { height: 44px; padding: 0 13px; }
+      .dock-btn { height: 44px; padding: 0 14px; }
+      .suggest-chip { min-height: 44px; padding: 10px 14px; font-size: 12px; }
+      .studio-btn, .card-btn { height: 44px; }
+      .quick-cmd button, .reuse-cmd button { min-height: 40px; padding: 8px 12px; }
+      .reuse-file-head { min-height: 44px; }
+      .ptab { min-height: 40px; }
+      .film-thumb { width: 128px; }
+      .check-row { min-height: 44px; }
+      input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; }
+      input[type="checkbox"]:checked::after { left: 7px; top: 2.5px; width: 5px; height: 10px; }
+    }
+
+    @media (max-width: 600px) {
+      .dock-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .dock-btn { padding: 0 12px; min-width: 44px; justify-content: center; }
+    }
+
+    @media (max-width: 520px) {
+      .tb-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .toolbar .icon-btn { padding: 0 11px; min-width: 44px; justify-content: center; }
+      .toolbar { gap: 3px; }
+      .brand-title { font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h14"/></svg>
+          </span>
+          <h1 class="brand-title">Specimen · AI-Native 前端开源复用库</h1>
+          <span class="brand-divider"></span>
+          <span class="brand-meta" id="headerMeta">正在加载开源前端项目库…</span>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="icon-btn" id="btnFavFilter" aria-pressed="false" title="只看我收藏的项目">
+            <svg aria-hidden="true" focusable="false" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="tb-label" id="favFilterLabel">收藏 · 0</span>
+          </button>
+          <button type="button" class="icon-btn" id="btnCoverMode" title="切换卡片默认截图来源">
+            <svg aria-hidden="true" focusable="false" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span class="tb-label" id="coverModeLabel">官网实拍优先</span>
+          </button>
+          <button type="button" class="icon-btn" id="btnDensity" title="切换 2 / 3 / 4 列网格密度">
+            <svg aria-hidden="true" focusable="false" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="5.5" height="16" rx="1"/><rect x="9.5" y="4" width="5.5" height="16" rx="1"/><rect x="16" y="4" width="5.5" height="16" rx="1"/></svg>
+            <span class="tb-label" id="densityLabel">列数 · 3</span>
+          </button>
+          <button type="button" class="icon-btn only-narrow" id="btnFilters" aria-expanded="false" title="展开或收起筛选面板">
+            <svg aria-hidden="true" focusable="false" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+            <span class="tb-label">筛选</span>
+          </button>
+          <button type="button" class="icon-btn" id="btnTheme" title="切换浅色 / 深色主题">
+            <svg aria-hidden="true" focusable="false" class="ic-sun" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+            <svg aria-hidden="true" focusable="false" class="ic-moon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            <span class="tb-label" id="themeLabel">主题 · 浅色</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-sort-row">
+        <nav class="cat-nav" id="catNav" aria-label="交互形态分类">
+          <button type="button" class="seg-btn active" data-cat="all">全部<span class="seg-cnt" id="cnt-cat-all"></span></button>
+          <button type="button" class="seg-btn" data-cat="genui">Generative UI<span class="seg-cnt" id="cnt-cat-genui"></span></button>
+          <button type="button" class="seg-btn" data-cat="agent_ops">Agent 轨迹与编排<span class="seg-cnt" id="cnt-cat-agent_ops"></span></button>
+          <button type="button" class="seg-btn" data-cat="multimodal">实时语音 / 多模态<span class="seg-cnt" id="cnt-cat-multimodal"></span></button>
+          <button type="button" class="seg-btn" data-cat="workspace">AI 工作台 / 桌面端<span class="seg-cnt" id="cnt-cat-workspace"></span></button>
+        </nav>
+
+        <div class="intent-wrap">
+          <div class="intent-box">
+            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="intentInput" type="search" aria-label="搜索项目名、技术栈、组件或自然语言需求" placeholder="搜项目 / 技术栈 / 组件，或输入需求如：React 画布 超过10k星（按 / 直达）" />
+          </div>
+          <div class="select-wrap">
+            <select id="sortSelect" aria-label="项目排序方式">
+              <option value="default">推荐排序（实拍 + 高复用）</option>
+              <option value="reuse">可复用干货最多</option>
+              <option value="stars">GitHub Stars 最多</option>
+              <option value="pushed">最近活跃更新</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group collapsed" id="filterGroup">
+        <div class="facet-row" id="facetRow" role="group" aria-label="可复用资产与技术栈快筛">
+          <span class="facet-label">直取干货：</span>
+          <button type="button" class="facet-btn" data-facet="webSrc" aria-pressed="false">Web 组件源码</button>
+          <button type="button" class="facet-btn" data-facet="tokens" aria-pressed="false">配色 Token</button>
+          <button type="button" class="facet-btn" data-facet="tailwind" aria-pressed="false">Tailwind 主题</button>
+          <button type="button" class="facet-btn" data-facet="npm" aria-pressed="false">可 npm 装包</button>
+          <button type="button" class="facet-btn" data-facet="shadcn" aria-pressed="false">shadcn/ui</button>
+          <button type="button" class="facet-btn" data-facet="react" aria-pressed="false">React / Next.js</button>
+          <button type="button" class="facet-btn" data-facet="vue" aria-pressed="false">Vue / Nuxt</button>
+          <button type="button" class="facet-btn" data-facet="mit" aria-pressed="false"><span class="facet-dot" aria-hidden="true"></span>宽松商用协议</button>
+          <button type="button" class="facet-btn" data-facet="gif" aria-pressed="false">GIF 动效演示</button>
+        </div>
+
+        <div class="prompt-suggestions" id="intentTokensOrHints"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <div class="grid" id="grid"></div>
+    <div class="load-more-bar" id="loadMoreBar" style="display:none;">
+      <span id="loadMoreStat"></span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="studio-btn" id="btnLoadMore">继续加载更多</button>
+        <button type="button" class="studio-btn" id="btnLoadAll">一次展开全部</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="canvas-foot">
+    <details class="key-legend" style="cursor:pointer;">
+      <summary class="key-legend-title" style="list-style:none;display:flex;align-items:center;justify-content:space-between;">
+        <span>键盘效率快捷键（点击展开）</span>
+        <span style="font-size:11px;font-weight:500;color:var(--ink-tertiary);">/ 搜索 · ← → 切项目 · Esc 返回</span>
+      </summary>
+
+      <h3 class="key-legend-group">项目库浏览</h3>
+      <div class="key-row"><div class="key-cell"><span class="keycap">/</span></div><div class="key-act">聚焦顶部搜索框</div></div>
+      <div class="key-row"><div class="key-cell"><span class="keycap">F</span></div><div class="key-act">打开当前首项复用工作台</div></div>
+      <div class="key-row"><div class="key-cell"><span class="keycap">C</span></div><div class="key-act">打开并排视觉与技术栈对比台</div></div>
+
+      <h3 class="key-legend-group">详情与代码复用工作台</h3>
+      <div class="key-row"><div class="key-cell"><span class="keycap">←</span><span class="keycap">→</span></div><div class="key-act">切换上一个 / 下一个项目</div></div>
+      <div class="key-row"><div class="key-cell"><span class="keycap">[</span><span class="keycap">]</span></div><div class="key-act">切换当前项目多张截图 / 动图</div></div>
+      <div class="key-row"><div class="key-cell"><span class="keycap">S</span></div><div class="key-act">加入或取消我的收藏</div></div>
+      <div class="key-row"><div class="key-cell"><span class="keycap">C</span></div><div class="key-act">加入或移出并排对比槽</div></div>
+      <div class="key-row"><div class="key-cell"><span class="keycap">Esc</span></div><div class="key-act">关闭当前工作台或弹窗</div></div>
+    </details>
+    <p class="grid-hint">卡片上可直接「一键复制 AI 复刻 Prompt」；点开任意卡片可切换目标技术栈、复制配色 Token、真实组件源码与本地启动命令</p>
+  </footer>
+
+  <!-- Floating Student Toolkit Dock -->
+  <div class="dock" role="toolbar" aria-label="选型与复用工具栏">
+    <button type="button" class="dock-btn active" id="dockGallery">
+      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span class="dock-label">全部项目</span>
+      <span class="dock-badge" id="dockTotal" style="background:rgba(255,255,255,0.16);">0</span>
+    </button>
+    <button type="button" class="dock-btn" id="dockFavorites" title="查看我收藏的候选项目">
+      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span class="dock-label">我的收藏</span>
+      <span class="dock-badge fav" id="dockFavCount" style="display:none;">0</span>
+    </button>
+    <button type="button" class="dock-btn" id="dockCompare" title="并排对比 2~4 个项目的界面、技术栈与协议 (C)">
+      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg>
+      <span class="dock-label">并排对比</span>
+      <span class="dock-badge" id="dockCmpCount" style="display:none;">0</span>
+    </button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn primary" id="dockExport" title="导出选型清单或整套 AI 设计规范">
+      <svg aria-hidden="true" focusable="false" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span class="dock-label">导出选型方案</span>
+    </button>
+  </div>
+
+  <!-- Detail & 5-Way Code Reuse Workbench -->
+  <div class="stage-overlay" id="focusOverlay" role="dialog" aria-modal="true" aria-labelledby="insTitle">
+    <div class="stage-top">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="icon-btn" id="btnCloseFocus">
+          <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          返回项目库
+        </button>
+        <span class="brand-divider"></span>
+        <span id="focusProgress" style="font-size:12.5px;color:var(--ink-secondary);font-variant-numeric:tabular-nums;"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="icon-btn" id="btnFocusFav">收藏项目 (S)</button>
+        <button type="button" class="icon-btn" id="btnFocusCompare">加入对比 (C)</button>
+        <button type="button" class="icon-btn" id="btnFocusPrev">← 上一个</button>
+        <button type="button" class="icon-btn" id="btnFocusNext">下一个 →</button>
+      </div>
+    </div>
+
+    <div class="stage-body">
+      <div class="stage-viewport">
+        <div class="stage-canvas" id="focusCanvas"></div>
+        <div class="stage-filmstrip" id="focusFilmstrip"></div>
+      </div>
+
+      <aside class="stage-inspector">
+        <div>
+          <div class="ins-kicker" id="insCategory"></div>
+          <h2 class="ins-title" id="insTitle"></h2>
+          <div class="ins-sub" id="insMeta"></div>
+          <p class="ins-summary" id="insSummary"></p>
+          <p class="ins-desc" id="insDesc"></p>
+        </div>
+
+        <div class="action-row" id="insLinks"></div>
+
+        <div class="reuse-panel" id="reusePanel">
+          <div id="reuseBody"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Visual & Tech Stack Compare Matrix -->
+  <div class="stage-overlay" id="compareOverlay" role="dialog" aria-modal="true" aria-label="并排视觉与技术栈对比台">
+    <div class="stage-top">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="icon-btn" id="btnCloseCompare">
+          <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          返回项目库
+        </button>
+        <span class="brand-divider"></span>
+        <h2 style="margin:0;font-size:14px;font-weight:700;">并排选型对比台</h2>
+        <span id="compareHint" style="font-size:12px;color:var(--ink-tertiary);">同屏对比 2~4 个项目的界面、技术栈、配色与商用协议</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="studio-btn solid" id="btnFusionPrompt">复制多项目融合复刻 Prompt</button>
+        <button type="button" class="icon-btn" id="btnClearCompare">清空对比槽</button>
+      </div>
+    </div>
+    <div class="compare-grid" id="compareGrid"></div>
+  </div>
+
+  <!-- Student Export & Team Share Sheet -->
+  <div class="sheet-backdrop" id="exportSheet" role="dialog" aria-modal="true" aria-labelledby="exportSheetTitle">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h2 id="exportSheetTitle" style="margin:0;font-size:17px;letter-spacing:-0.01em;">导出前端选型方案</h2>
+          <div id="exportSummary" style="font-size:12.5px;color:var(--ink-secondary);margin-top:3px;"></div>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseExport">关闭</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:11px;background:var(--surface-subtle);">
+        <div style="font-size:11.5px;font-weight:650;color:var(--ink-secondary);margin-bottom:2px;">选择要导出的项目范围：</div>
+        <label class="check-row">
+          <input type="radio" name="exportScope" value="fav" id="scopeFav" checked />
+          <span id="scopeFavText">我的收藏项目</span>
+        </label>
+        <label class="check-row">
+          <input type="radio" name="exportScope" value="compare" id="scopeCompare" />
+          <span id="scopeCompareText">当前并排对比槽项目</span>
+        </label>
+        <label class="check-row">
+          <input type="radio" name="exportScope" value="filtered" id="scopeFiltered" />
+          <span id="scopeFilteredText">当前筛选结果前 12 个项目</span>
+        </label>
+      </div>
+
+      <div class="sheet-item">
+        <div>
+          <h3>复制整套《AI 编程前端设计参考规范》</h3>
+          <p>将所选项目的布局范式、配色 Token 与交互约束汇总为一段总 Prompt，直接粘贴到 CLAUDE.md / .cursorrules 或对话框。</p>
+        </div>
+        <button type="button" class="studio-btn solid" id="doCopyAllPrompt">一键复制</button>
+      </div>
+
+      <div class="sheet-item">
+        <div>
+          <h3>下载《前端技术选型清单 (.md)》</h3>
+          <p>包含项目定位、GitHub/Demo 链接、技术栈、协议红绿灯、npm 装包与浅克隆命令，适合放进课程开题或团队文档。</p>
+        </div>
+        <button type="button" class="studio-btn" id="doExportMd">下载 .md</button>
+      </div>
+
+      <div class="sheet-item">
+        <div>
+          <h3>收藏与对比清单备份 / 小组共享 (.json)</h3>
+          <p>导出你的收藏夹与对比列表发给队友，或从本地 JSON 合并导入。</p>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="studio-btn" id="doExportJson">导出</button>
+          <label class="studio-btn" style="cursor:pointer;">
+            导入
+            <input type="file" id="importJson" accept=".json" class="visually-hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/catalog.js"></script>
+  <script src="./data/reuse-profiles.js?v=303"></script>
+  <script>
+    const CAT_LABELS = {
+      genui: "Generative UI",
+      agent_ops: "Agent 轨迹与编排",
+      multimodal: "实时语音 / 多模态",
+      workspace: "AI 工作台 / 桌面端",
+    };
+
+    const INTENT_PRESETS = [
+      "React shadcn 工作台",
+      "画布 节点编排",
+      "超过10k星 实时语音",
+      "Generative UI 动态卡片",
+      "Vue 组件",
+      "桌面端 MCP",
+      "有GIF 动图展示",
+    ];
+
+    const RESTRICTED_COMMERCIAL_IDS = new Set([
+      "langgenius__dify",
+      "open-webui__open-webui",
+      "n8n-io__n8n",
+    ]);
+
+    const FAV_KEY = "ai_frontend_favorites_v2";
+    const LEGACY_TRIAGE_KEY = "ai_frontend_triage_v1";
+    const THEME_KEY = "ai_frontend_theme_v2";
+    const PREFS_KEY = "ai_frontend_student_prefs_v2";
+    const PAGE_BATCH = 24;
+
+    let catalog = [];
+    let favorites = [];
+    let compareIds = [];
+    let cardImgPos = {};
+    let visibleLimit = PAGE_BATCH;
+    let promptMode = "ui"; // ui | migrate | rules
+    let targetStack = "auto"; // auto | next-shadcn | react-tw | vue3-tw | html-css
+
+    const TARGET_STACK_LABELS = {
+      auto: "自动匹配我当前项目技术栈",
+      "next-shadcn": "Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui",
+      "react-tw": "React 18 + Vite + TypeScript + Tailwind CSS",
+      "vue3-tw": "Vue 3 (<script setup lang=\"ts\">) + Vite + Tailwind CSS",
+      "html-css": "零构建原生 HTML5 + CSS Variables + Vanilla JS",
+    };
+
+    let ui = {
+      cat: "all",
+      onlyFav: false,
+      facets: [],
+      query: "",
+      sort: "default",
+      coverMode: "live",
+      cols: 3,
+      focusIdx: 0,
+      focusImgIdx: 0,
+      focusList: [],
+    };
+
+    const REUSE = window.REUSE_PROFILES || {};
+    const REUSE_SRC = (window.REUSE_SOURCES = window.REUSE_SOURCES || {});
+    const reusePending = {};
+    const reuseEl = { panel: null, body: null, item: null, prof: null };
+
+    const HSL_TRIPLET_RE = /^\d+(\.\d+)?(deg|grad|rad|turn)?\s+\d+(\.\d+)?%\s+\d+(\.\d+)?%$/;
+    const RGB_TRIPLET_RE = /^(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})$/;
+
+    function isColorValue(v) {
+      const s = String(v || "").trim();
+      if (!s) return false;
+      if (/^(#|rgb|hsl|oklch|oklab|color\(|hwb|lab\(|lch\()/i.test(s) ||
+        /^(white|black|red|blue|green|gray|grey|transparent|currentcolor)$/i.test(s) ||
+        HSL_TRIPLET_RE.test(s)) return true;
+      const rgb = s.match(RGB_TRIPLET_RE);
+      return !!(rgb && Number(rgb[1]) <= 255 && Number(rgb[2]) <= 255 && Number(rgb[3]) <= 255);
+    }
+
+    function swatchCssColor(v) {
+      const s = String(v || "").trim();
+      if (HSL_TRIPLET_RE.test(s)) return `hsl(${s})`;
+      const rgb = s.match(RGB_TRIPLET_RE);
+      if (rgb && Number(rgb[1]) <= 255 && Number(rgb[2]) <= 255 && Number(rgb[3]) <= 255) return `rgb(${s})`;
+      return s;
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function fmtStars(n) {
+      if (!n) return "0";
+      return n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n);
+    }
+
+    function normalizeUrl(u) {
+      if (!u) return "";
+      return /^https?:\/\//i.test(u) ? u : "https://" + u;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function reuseCopy(text, msg) {
+      if (!text) return;
+      const okMsg = msg || "已复制到剪贴板";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => toast(okMsg),
+          () => fallbackCopy(text, okMsg)
+        );
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast(ok ? (msg || "已复制到剪贴板") : "复制失败，请手动选中复制");
+      } catch {
+        toast("复制失败，请手动选中复制");
+      }
+    }
+
+    function download(name, content, mime = "text/plain;charset=utf-8") {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    /* =====================================================================
+       LICENSE TRAFFIC LIGHT & COMPONENT CLASSIFICATION
+    ===================================================================== */
+    function getLicenseInfo(item, prof) {
+      const raw = (prof?.license || item?.license || "").trim();
+      const upper = raw.toUpperCase();
+      const tierFromData = prof?.licenseTier;
+
+      if (RESTRICTED_COMMERCIAL_IDS.has(item.id)) {
+        return {
+          tier: "yellow",
+          short: "附加商用条款",
+          raw: raw && upper !== "NOASSERTION" ? raw : "自定义商用条款",
+          guide: "注意附加品牌/商用限制（如禁止直接抹除官方 Logo 或未经授权运营多租户 SaaS）。个人学习与课程作业可放心参考；商业闭源产品建议使用下方「AI 界面复刻 Prompt」让 AI 重新生成洁净实现。",
+        };
+      }
+
+      if (tierFromData === "red" || /GPL|AGPL|LGPL|SSPL/.test(upper)) {
+        const lbl = raw && upper !== "NOASSERTION" ? raw : "GPL/AGPL";
+        return {
+          tier: "red",
+          short: lbl,
+          raw: lbl,
+          guide: `强传染性协议（${lbl}）：直接拷贝其源码文件进闭源商业项目存在开源传染风险。建议只借鉴其布局与交互设计，使用下方「AI 界面复刻 Prompt」从零编写独立代码。`,
+        };
+      }
+
+      if (tierFromData === "green" || /^(MIT|APACHE-2\.0|BSD-2-CLAUSE|BSD-3-CLAUSE|ISC|0BSD|UNLICENSE|CC-BY-4\.0)$/.test(upper)) {
+        return {
+          tier: "green",
+          short: raw,
+          raw,
+          guide: `宽松开源协议（${raw}）：可直接复用其组件源码、配色 Token 并用于课程作业或商业项目（在代码仓库保留原作者版权与许可证声明即可）。`,
+        };
+      }
+
+      const display = (!raw || upper === "NOASSERTION" || upper === "OTHER") ? "需核协议" : raw;
+      return {
+        tier: "yellow",
+        short: display,
+        raw: display,
+        guide: "该仓库使用自定义或未标明标准 SPDX 的许可证。用于课程学习无碍；若用于商业分发，请先到 GitHub 原仓库核对 LICENSE 条款，或直接用 AI Prompt 重新生成实现。",
+      };
+    }
+
+    function getCompKind(c) {
+      if (c.kind === "web" || c.kind === "native" || c.kind === "ui-logic" || c.kind === "script") return c.kind;
+      const ext = (c.basename.split(".").pop() || "").toLowerCase();
+      if (["tsx", "jsx", "vue", "svelte", "html", "css", "scss"].includes(ext)) return "web";
+      if (["swift", "dart", "kt", "rs", "qml"].includes(ext)) return "native";
+      if (/(?:^|\/)(?:ui|views?|components?|widgets?|chat|theme|pages?|gradio|streamlit)/i.test(c.relPath)) return "ui-logic";
+      return "script";
+    }
+
+    function getCompKindLabel(kind) {
+      if (kind === "web") return "Web 组件";
+      if (kind === "native") return "原生 UI";
+      if (kind === "ui-logic") return "界面逻辑";
+      return "参考代码";
+    }
+
+    function hasWebComponents(prof) {
+      return !!(prof && (prof.components || []).some((c) => getCompKind(c) === "web"));
+    }
+
+    function getReuseScore(item) {
+      const p = REUSE[item.id];
+      if (!p || p.error) return 0;
+      let s = 0;
+      const comps = p.components || [];
+      const webCnt = comps.filter((c) => getCompKind(c) === "web").length;
+      s += webCnt * 5 + (comps.length - webCnt) * 1.5;
+      const vars = (p.tokens && p.tokens.cssVars) || [];
+      s += Math.min(vars.length, 24) * 1.2;
+      if (p.tokens && p.tokens.tailwindTheme) s += 10;
+      if (p.npmPackages && p.npmPackages.length) s += 14;
+      if (p.shadcn) s += 8;
+      if (getLicenseInfo(item, p).tier === "green") s += 5;
+      return s;
+    }
+
+    /* =====================================================================
+       PERSISTENCE (Favorites, Compare, View Prefs)
+    ===================================================================== */
+    function loadState() {
+      try {
+        const rawFav = localStorage.getItem(FAV_KEY);
+        if (rawFav) {
+          const arr = JSON.parse(rawFav);
+          if (Array.isArray(arr)) favorites = arr.filter((x) => typeof x === "string");
+        } else {
+          // Seamless migration: if teacher/user previously marked "keep" items, preserve them as initial favorites
+          const legacy = localStorage.getItem(LEGACY_TRIAGE_KEY);
+          if (legacy) {
+            const d = JSON.parse(legacy);
+            if (d && d.decisions && typeof d.decisions === "object") {
+              favorites = Object.entries(d.decisions).filter(([, v]) => v === "keep").map(([k]) => k);
+            }
+          }
+        }
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch {}
+    }
+
+    function saveFavorites() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); } catch {}
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          query: ui.query,
+          cat: ui.cat,
+          onlyFav: ui.onlyFav,
+          facets: ui.facets,
+          sort: ui.sort,
+          coverMode: ui.coverMode,
+          cols: ui.cols,
+          compareIds,
+        }));
+      } catch {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw) || {};
+        if (typeof d.query === "string") ui.query = d.query;
+        if (typeof d.cat === "string") ui.cat = d.cat;
+        if (typeof d.onlyFav === "boolean") ui.onlyFav = d.onlyFav;
+        if (Array.isArray(d.facets)) ui.facets = d.facets.filter((x) => typeof x === "string");
+        if (typeof d.sort === "string") ui.sort = d.sort;
+        if (d.coverMode === "live" || d.coverMode === "readme") ui.coverMode = d.coverMode;
+        if (Number.isInteger(d.cols) && d.cols >= 2 && d.cols <= 4) ui.cols = d.cols;
+        if (Array.isArray(d.compareIds)) compareIds = d.compareIds.filter((x) => typeof x === "string");
+      } catch {}
+    }
+
+    function updateChromeLabels() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const t = document.getElementById("themeLabel");
+      if (t) t.textContent = "主题 · " + (dark ? "深色" : "浅色");
+      const d = document.getElementById("densityLabel");
+      if (d) d.textContent = "列数 · " + ui.cols;
+      const c = document.getElementById("coverModeLabel");
+      if (c) c.textContent = ui.coverMode === "live" ? "官网实拍优先" : "README 图优先";
+
+      const favBtn = document.getElementById("btnFavFilter");
+      const favLbl = document.getElementById("favFilterLabel");
+      if (favLbl) favLbl.textContent = `收藏 · ${favorites.length}`;
+      if (favBtn) {
+        favBtn.classList.toggle("active", ui.onlyFav);
+        favBtn.setAttribute("aria-pressed", ui.onlyFav ? "true" : "false");
+      }
+    }
+
+    function applyPrefsToUi() {
+      const inp = document.getElementById("intentInput");
+      if (inp) inp.value = ui.query;
+      const sel = document.getElementById("sortSelect");
+      if (sel) sel.value = ui.sort;
+      document.documentElement.style.setProperty("--cols", String(ui.cols));
+      document.querySelectorAll("#catNav .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === ui.cat));
+      document.querySelectorAll("#facetRow .facet-btn").forEach((b) => {
+        const on = ui.facets.includes(b.dataset.facet);
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      updateChromeLabels();
+    }
+
+    /* =====================================================================
+       IMAGE ORDERING & POSTER-FIRST GIF BANDWIDTH PROTECTION
+    ===================================================================== */
+    function orderedImages(item, forCard = false) {
+      const imgs = item.images || [];
+      if (!imgs.length) return [];
+      const sorted = [...imgs].sort((a, b) => {
+        // On cards, prefer static cover first when coverMode matches, or use poster so we never auto-download multi-MB GIFs
+        if (ui.coverMode === "live") {
+          if ((b.source === "live") !== (a.source === "live")) return (b.source === "live") - (a.source === "live");
+        } else {
+          if ((b.source === "readme") !== (a.source === "readme")) return (b.source === "readme") - (a.source === "readme");
+        }
+        if (forCard && !a.poster && a.type === "gif" && b.type !== "gif") return 1;
+        if (forCard && !b.poster && b.type === "gif" && a.type !== "gif") return -1;
+        return 0;
+      });
+      return sorted;
+    }
+
+    /* =====================================================================
+       NATURAL LANGUAGE & MULTI-FACET FILTERING
+    ===================================================================== */
+    function parseNaturalQuery(raw) {
+      const q = (raw || "").trim();
+      const spec = {
+        tokens: [],
+        requireGif: false,
+        minStars: 0,
+        maxStars: 0,
+        only2026: false,
+        includeCats: [],
+        excludeCats: [],
+        includeTags: [],
+        excludeTerms: [],
+        freeTerms: [],
+      };
+      if (!q) return spec;
+
+      let rest = q;
+
+      const negMatches = [...rest.matchAll(/(?:不要|排除|不含)\s*([^\s,，、]+)|without\s+([^\s,，、]+)|(?:^|[\s,，、])-([^\s,，、]+)/gi)];
+      for (const m of negMatches) {
+        const word = m[1] || m[2] || m[3];
+        const term = word.toLowerCase();
+        if (/桌面|desktop/.test(term)) {
+          spec.excludeCats.push("workspace");
+          spec.tokens.push({ label: "排除: 桌面/工作台", raw: m[0] });
+        } else {
+          spec.excludeTerms.push(term);
+          spec.tokens.push({ label: `排除: ${word}`, raw: m[0] });
+        }
+        rest = rest.replace(m[0], " ");
+      }
+
+      const starM = rest.match(/(?:^|[\s,，、])(超过|大于|高于|至少|不低于|>=?|不超过|小于|低于|不足|<=?)?\s*(\d+(?:\.\d+)?)\s*(?:(k|千|w|万)(?![a-z0-9_-])\s*(?:颗?星|stars?|★)?|(?:颗?星|stars?|★))\s*(以上|以下|左右|之内|以内|开外|起)?/i);
+      if (starM) {
+        const prefix = (starM[1] || "").toLowerCase();
+        const num = parseFloat(starM[2]);
+        const unit = (starM[3] || "").toLowerCase();
+        const suffix = starM[4] || "";
+        const mult = (unit === "w" || unit === "万") ? 10000 : (unit === "k" || unit === "千") ? 1000 : 1;
+        const val = Math.round(num * mult);
+        const isUpper = /^(?:不超过|小于|低于|不足|<=?)$/.test(prefix) || /^(?:以下|以内|之内)$/.test(suffix);
+        if (isUpper) {
+          spec.maxStars = val;
+          spec.tokens.push({ label: `Stars ≤ ${fmtStars(val)}`, raw: starM[0] });
+        } else {
+          spec.minStars = val;
+          spec.tokens.push({ label: `Stars ≥ ${fmtStars(val)}`, raw: starM[0] });
+        }
+        rest = rest.replace(starM[0], " ");
+      }
+
+      if (/(?:有\s*)?gif|动图|动画演示/i.test(rest)) {
+        spec.requireGif = true;
+        spec.tokens.push({ label: "媒体: 含 GIF 动图", raw: "gif" });
+        rest = rest.replace(/(?:有\s*)?gif|动图展示|动图|动画演示/gi, " ");
+      }
+
+      if (/2026|最新活跃|近期更新/.test(rest)) {
+        spec.only2026 = true;
+        spec.tokens.push({ label: "活跃: 2026 更新", raw: "2026" });
+        rest = rest.replace(/2026|最新活跃|近期更新/g, " ");
+      }
+
+      const tagRules = [
+        [/(?<![a-z0-9_-])react(?![a-z0-9_-])/i, "React", "栈: React"],
+        [/(?<![a-z0-9_-])next(?:\.?js)?(?![a-z0-9_-])/i, "Next.js", "栈: Next.js"],
+        [/(?<![a-z0-9_-])vue(?![a-z0-9_-])/i, "Vue", "栈: Vue"],
+        [/(?<![a-z0-9_-])svelte(?![a-z0-9_-])/i, "Svelte", "栈: Svelte"],
+        [/(?<![a-z0-9_-])tailwind(?![a-z0-9_-])/i, "Tailwind", "样式: Tailwind"],
+        [/(?<![a-z0-9_-])python(?![a-z0-9_-])/i, "Python", "栈: Python"],
+        [/(?<![a-z0-9_-])shadcn(?![a-z0-9_-])/i, "shadcn", "组件: shadcn/ui"],
+        [/(?<![a-z0-9_-])mcp(?![a-z0-9_-])/i, "MCP", "协议: MCP"],
+        [/(?<![a-z0-9_-])hitl(?![a-z0-9_-])|审批|共驾/i, "HITL", "能力: HITL 审批"],
+        [/画布|节点|编排|(?<![a-z0-9_-])(?:canvas|workflow|flow|reactflow|xyflow)(?![a-z0-9_-])/i, "Canvas/Flow", "形态: 画布/编排"],
+        [/实时语音|语音|声波|视频|多模态|(?<![a-z0-9_-])(?:voice|audio|webrtc)(?![a-z0-9_-])/i, "Voice/Realtime", "模态: 语音/多模态"],
+        [/桌面端|桌面|(?<![a-z0-9_-])(?:desktop|electron|tauri)(?![a-z0-9_-])/i, "Desktop", "端: 桌面客户端"],
+        [/(?<![a-z0-9_-])(?:genui|generative)(?![a-z0-9_-])|动态卡片|生成式/i, "GenUI", "形态: Generative UI"],
+      ];
+      for (const [re, tagVal, lbl] of tagRules) {
+        if (re.test(rest)) {
+          spec.includeTags.push(tagVal);
+          spec.tokens.push({ label: lbl, raw: tagVal });
+          rest = rest.replace(new RegExp(re.source, "gi"), " ");
+        }
+      }
+
+      if (/工作台|客户端|全栈/.test(rest)) {
+        spec.includeCats.push("workspace");
+        spec.tokens.push({ label: "分类: 工作台", raw: "工作台" });
+        rest = rest.replace(/工作台|客户端|全栈/g, " ");
+      }
+
+      const cleaned = rest.replace(/[，,、。！？+]+/g, " ").trim();
+      if (cleaned) {
+        for (const w of cleaned.split(/\s+/)) {
+          if (w.length >= 2 || /^[a-z0-9]+$/i.test(w)) {
+            spec.freeTerms.push(w.toLowerCase());
+            spec.tokens.push({ label: `关键词: ${w}`, raw: w });
+          }
+        }
+      }
+      return spec;
+    }
+
+    function matchFacet(item, prof, facet) {
+      const fw = [...(prof?.framework || []), ...(prof?.styling || []), ...(prof?.uiKit || []), item.language || "", ...(item.tags || [])].join(" ").toLowerCase();
+      switch (facet) {
+        case "webSrc": return hasWebComponents(prof);
+        case "tokens": return !!((prof?.tokens?.cssVars || []).length > 0);
+        case "tailwind": return !!(prof?.tokens?.tailwindTheme || /tailwind/.test(fw));
+        case "npm": return !!((prof?.npmPackages || []).length > 0);
+        case "shadcn": return !!(prof?.shadcn);
+        case "react": return /\breact\b|next\.?js/.test(fw);
+        case "vue": return /\bvue\b|nuxt/.test(fw);
+        case "mit": return getLicenseInfo(item, prof).tier === "green";
+        case "gif": return !!item.hasGif || (item.images || []).some((i) => i.type === "gif");
+        default: return true;
+      }
+    }
+
+    function getFiltered() {
+      const intent = parseNaturalQuery(ui.query);
+
+      const list = catalog.filter((item) => {
+        const p = REUSE[item.id];
+        if (ui.onlyFav && !favorites.includes(item.id)) return false;
+        if (ui.cat !== "all" && item.category !== ui.cat) return false;
+
+        for (const f of ui.facets) {
+          if (!matchFacet(item, p, f)) return false;
+        }
+
+        if (intent.requireGif && !item.hasGif && !(item.images || []).some((i) => i.type === "gif")) return false;
+        if (intent.minStars && (item.stars || 0) < intent.minStars) return false;
+        if (intent.maxStars && (item.stars || 0) > intent.maxStars) return false;
+        if (intent.only2026 && !(item.pushed_at || "").startsWith("2026")) return false;
+        if (intent.includeCats.length && !intent.includeCats.includes(item.category)) return false;
+        if (intent.excludeCats.includes(item.category)) return false;
+
+        const reuseBlob = p
+          ? [
+              ...(p.framework || []),
+              ...(p.styling || []),
+              ...(p.uiKit || []),
+              p.shadcn ? "shadcn shadcn/ui" : "",
+              ...(p.npmPackages || []).map((n) => n.name),
+              ...(p.components || []).map((c) => c.basename),
+              p.license || "",
+            ].join(" ")
+          : "";
+
+        const blob = `${item.repo} ${item.name} ${item.role} ${item.summary} ${item.description || ""} ${item.language || ""} ${(item.tags || []).join(" ")} ${reuseBlob}`.toLowerCase();
+
+        for (const t of intent.includeTags) {
+          if (!(item.tags || []).includes(t) && !blob.includes(t.toLowerCase())) return false;
+        }
+        for (const ex of intent.excludeTerms) {
+          if (blob.includes(ex)) return false;
+        }
+        for (const w of intent.freeTerms) {
+          if (!blob.includes(w)) return false;
+        }
+        return true;
+      });
+
+      if (ui.sort === "stars") {
+        list.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+      } else if (ui.sort === "pushed") {
+        list.sort((a, b) => (b.pushed_at || "").localeCompare(a.pushed_at || "") || (b.stars || 0) - (a.stars || 0));
+      } else if (ui.sort === "reuse") {
+        list.sort((a, b) => getReuseScore(b) - getReuseScore(a) || (b.stars || 0) - (a.stars || 0));
+      } else {
+        // Default: projects with screenshots & rich web reuse assets surface first, weighted with popularity
+        list.sort((a, b) => {
+          const va = (a.images?.length > 0) ? 1 : 0;
+          const vb = (b.images?.length > 0) ? 1 : 0;
+          if (vb !== va) return vb - va;
+          const wa = hasWebComponents(REUSE[a.id]) ? 1 : 0;
+          const wb = hasWebComponents(REUSE[b.id]) ? 1 : 0;
+          if (wb !== wa) return wb - wa;
+          return (b.stars || 0) - (a.stars || 0);
+        });
+      }
+      return { list, intent };
+    }
+
+    /* =====================================================================
+       5-WAY STUDENT TAKEAWAY PROMPT & CLI GENERATORS
+    ===================================================================== */
+    function getQuickCloneCmd(item, prof) {
+      const gitUrl = item.url.endsWith(".git") ? item.url : item.url + ".git";
+      const dir = item.name || item.repo.split("/").pop();
+      const fw = [...(prof?.framework || [])].join(" ").toLowerCase();
+      const isNodeWeb = /\b(react|next\.?js|vue|nuxt|svelte|solid|astro|vite|angular)\b/.test(fw);
+      if (isNodeWeb) {
+        return `git clone --depth 1 ${gitUrl} && cd ${dir} && npm install && npm run dev`;
+      }
+      return `git clone --depth 1 ${gitUrl} && cd ${dir}`;
+    }
+
+    function buildUiReplicationPrompt(item) {
+      const p = REUSE[item.id];
+      const hp = normalizeUrl(item.homepage);
+      const lic = getLicenseInfo(item, p);
+      const stack = p
+        ? [...(p.framework || []), ...(p.styling || []), ...(p.uiKit || []), ...(p.shadcn ? ["shadcn/ui"] : [])].filter(Boolean)
+        : (item.tags || []);
+      const vars = (p?.tokens?.cssVars || []).slice(0, 18);
+
+      const targetStackDesc = TARGET_STACK_LABELS[targetStack] || TARGET_STACK_LABELS.auto;
+      const twTheme = (p?.tokens?.tailwindTheme || "").trim();
+
+      const lines = [
+        `请参考开源 AI-Native 前端项目「${item.repo}」的界面架构、视觉克制感与交互状态流，使用【${targetStackDesc}】为我的项目构建前端界面。`,
+        ``,
+        `## 1. 参考基准与目标技术栈`,
+        `- 对标项目：${item.repo}（${CAT_LABELS[item.category] || item.category} · ${item.role}）`,
+        `- 交互亮点：${item.summary}`,
+        `- 参考链接：${item.url}${hp ? ` ｜ 在线 Demo：${hp}` : ""}`,
+        stack.length ? `- 原项目技术栈：${stack.join(" + ")}` : `- 原项目语言：${item.language || "TypeScript"}`,
+        `- 我的目标实现技术栈：${targetStackDesc}`,
+      ];
+
+      if (p?.npmPackages?.length) {
+        lines.push(`- 可直接复用官方 npm 包：${p.npmPackages.map((n) => n.install).join(" / ")}`);
+      } else if (p?.shadcn) {
+        lines.push(`- 组件基座：基于 shadcn/ui（优先复用标准无头原语 + Tailwind 样式）`);
+      }
+
+      if (vars.length) {
+        lines.push(``, `## 2. 视觉与 Design Token 硬约束（严禁发明花哨蓝紫渐变）`, `请先在全局样式中落地以下从原项目提取的真实色彩/圆角 Token，所有组件均引用语义变量：`, "```css", `:root {`);
+        vars.forEach((v) => lines.push(`  ${v.n}: ${v.v};`));
+        lines.push(`}`, "```");
+      } else if (twTheme) {
+        lines.push(``, `## 2. 视觉与 Tailwind 主题硬约束（严禁发明花哨蓝紫渐变）`, `请遵循以下从原项目提取的真实 Tailwind 主题配色与圆角定义：`, "```js", twTheme.slice(0, 2200), "```");
+      }
+
+      lines.push(
+        ``,
+        `## 3. 交付与审美规范`,
+        `1. 拒绝粗糙单栏聊天套壳与高饱和霓虹渐变，保持清晰的信息层级、1px 柔和边框、克制留白与明确的工具执行状态反馈；`,
+        `2. 完整实现空状态、加载态/流式反馈、键盘可访问性与桌面/移动端响应式布局；`,
+        `3. 许可证合规提示：原项目协议为 ${lic.raw}（${lic.tier === "green" ? "宽松开源，保留版权声明即可" : "请仅借鉴布局与交互范式，使用洁净代码独立编写实现"}）；`,
+        `4. 请先输出页面分区结构与组件拆分清单，再逐个输出可直接运行的完整前端代码。`
+      );
+      return lines.join("\n");
+    }
+
+    function buildMigrationPrompt(item, prof, srcs, onlyComp = null) {
+      const p = prof || REUSE[item.id] || {};
+      const lic = getLicenseInfo(item, p);
+      const hp = normalizeUrl(item.homepage);
+      const stack = [...(p.framework || []), ...(p.styling || []), ...(p.uiKit || []), ...(p.shadcn ? ["shadcn/ui"] : [])].filter(Boolean);
+
+      const targetStackDesc = TARGET_STACK_LABELS[targetStack] || TARGET_STACK_LABELS.auto;
+      const twTheme = (p.tokens && p.tokens.tailwindTheme || "").trim();
+
+      const lines = [
+        onlyComp
+          ? `请帮我把开源项目「${item.repo}」中的前端组件 \`${onlyComp.basename}\` 解耦并移植改写到我的项目中（目标技术栈：${targetStackDesc}）。`
+          : `请把开源项目「${item.repo}」的前端视觉体系与关键组件移植适配到我的项目里（目标技术栈：${targetStackDesc}）。`,
+        ``,
+        `【原项目背景】`,
+        `- 仓库：${item.url}${hp ? " ｜ Demo: " + hp : ""}`,
+        `- 定位：${item.role} — ${item.summary}`,
+        `- 原技术栈：${stack.join(" / ") || item.language || "Web Frontend"}`,
+        `- 开源协议：${lic.raw}（${lic.tier === "red" ? "注意传染性：请勿原样粘贴进闭源项目，请理解其状态与交互后重写独立实现" : "移植时请保留原项目版权署名注释"}）`,
+        ``,
+        `【我的目标技术栈】`,
+        `- 目标环境：${targetStackDesc}（若与原项目框架不同，请做等价跨框架无损改写，保持完全一致的 DOM 层级、样式细节与交互状态）`,
+        ``,
+      ];
+
+      if (p.npmPackages && p.npmPackages.length) {
+        lines.push(`【优先：官方 npm 包】原项目已发布以下 npm 包，若与目标框架兼容可优先安装调用：`);
+        p.npmPackages.forEach((np) => lines.push(`- \`${np.install}\`（v${np.latest || "latest"}）`));
+        lines.push(``);
+      } else if (p.shadcn) {
+        lines.push(`【组件生态】原项目基于 shadcn/ui，底层基础原语可直接参考或通过 \`npx shadcn@latest add <组件名>\` 补齐。`, ``);
+      }
+
+      if (p.tokens && p.tokens.cssBlock) {
+        lines.push(`【设计 Token（先落地到全局样式）】`, "```css", `:root {\n${p.tokens.cssBlock}\n}`, "```", ``);
+      } else if (twTheme) {
+        lines.push(`【Tailwind 主题配置（先同步到主题配置）】`, "```js", twTheme.slice(0, 2400), "```", ``);
+      }
+
+      const comps = onlyComp ? [onlyComp] : (p.components || []);
+      if (comps.length) {
+        lines.push(`【组件移植清单】`);
+        comps.forEach((c) => lines.push(`- \`${c.relPath}\`（${c.lines} 行 · ${getCompKindLabel(getCompKind(c))}）`));
+        lines.push(``);
+        const chosen = comps.filter((c) => srcs && srcs[c.relPath]).slice(0, onlyComp ? 1 : 3);
+        if (chosen.length) {
+          lines.push(`【原项目真实源码参考】`);
+          chosen.forEach((c) => {
+            let code = srcs[c.relPath] || "";
+            const limit = onlyComp ? 12000 : 6000;
+            if (code.length > limit) code = code.slice(0, limit) + "\n// ...（源码较长已截断，完整原文件见 " + item.url + "/blob/" + (p.branch || "main") + "/" + c.relPath + " ）";
+            lines.push(`--- ${c.relPath} ---`, code, ``);
+          });
+        }
+      }
+
+      lines.push(
+        `【移植与改造要求】`,
+        `1. 保持与原组件一致的视觉密度、交互状态机（Hover / Active / Loading / Empty / Focus）与微动效；`,
+        `2. 剥离原仓库特有的后端 API、全局 Store 或内部私有路径引用，重构为 Props 数据驱动、职责单一的独立可复用组件；`,
+        `3. 列出所需安装的第三方依赖（如 lucide-react、clsx 等），先给改动文件清单再输出完整无报错代码。`
+      );
+      return lines.join("\n");
+    }
+
+    function buildCursorRulesPrompt(item) {
+      const p = REUSE[item.id] || {};
+      const vars = (p.tokens && p.tokens.cssVars) || [];
+      const stack = [...(p.framework || []), ...(p.styling || []), ...(p.uiKit || []), ...(p.shadcn ? ["shadcn/ui"] : [])].filter(Boolean);
+      const lines = [
+        `# Frontend Design & Architecture Rules (Inspired by ${item.repo})`,
+        ``,
+        `## Product Archetype`,
+        `- Reference Benchmark: ${item.repo} (${CAT_LABELS[item.category] || item.category} / ${item.role})`,
+        `- Core UX Principle: ${item.summary}`,
+        `- Preferred Stack: ${stack.join(", ") || "React, TypeScript, Tailwind CSS"}`,
+        ``,
+        `## Visual Guardrails (Anti-AI-Slop)`,
+        `- NEVER invent arbitrary neon purple/blue gradients, glowing shadows, or inconsistent border radii.`,
+        `- Use subtle 1px structural borders, clear typographic hierarchy, and progressive disclosure for complex agent/tool states.`,
+        `- Every interactive control MUST support keyboard focus-visible, aria-label/aria-expanded, and >=44px mobile touch targets.`,
+      ];
+      if (vars.length) {
+        lines.push(``, `## Locked Design Tokens (:root)`, "```css", `:root {`);
+        vars.slice(0, 28).forEach((v) => lines.push(`  ${v.n}: ${v.v};`));
+        lines.push(`}`, "```");
+      }
+      if (p.tokens && p.tokens.tailwindTheme) {
+        lines.push(``, `## Tailwind Theme Reference`, "```js", p.tokens.tailwindTheme.slice(0, 2400), "```");
+      }
+      return lines.join("\n");
+    }
+
+    function buildFusionPrompt(items) {
+      const lines = [
+        `请融合以下 ${items.length} 个优秀开源 AI-Native 前端项目的设计长处，为我的项目设计一套高完成度的前端界面方案：`,
+        ``,
+      ];
+      items.forEach((it, idx) => {
+        const p = REUSE[it.id] || {};
+        const stack = [...(p.framework || []), ...(p.styling || []), ...(p.shadcn ? ["shadcn/ui"] : [])].filter(Boolean).join(" + ");
+        const colors = ((p.tokens && p.tokens.cssVars) || []).filter((v) => isColorValue(v.v)).slice(0, 6).map((v) => `${v.n}: ${v.v}`).join("; ");
+        lines.push(`### 参考样本 ${idx + 1}：${it.repo}（${it.role}）`);
+        lines.push(`- 吸收重点：${it.summary}`);
+        if (stack) lines.push(`- 技术栈参考：${stack}`);
+        if (colors) lines.push(`- 提取代表色值：\`${colors}\``);
+        lines.push(`- 仓库地址：${it.url}`);
+        lines.push(``);
+      });
+      lines.push(
+        `## 融合实现要求`,
+        `1. 统一设计系统：提炼一套协调的全局 CSS 变量（背景层、卡片层、文字三级对比度、1px 边框与语义主色），避免不同项目风格拼凑割裂；`,
+        `2. 取长补短：将上述样本中最强的布局骨架与细粒度交互组件结合，输出清晰的页面架构图、Design Tokens 文件及核心组件完整代码。`
+      );
+      return lines.join("\n");
+    }
+
+    /* =====================================================================
+       RENDER MAIN STUDENT PROJECT GRID
+    ===================================================================== */
+    function updateCounters(filteredCount) {
+      const catCounts = { all: catalog.length, genui: 0, agent_ops: 0, multimodal: 0, workspace: 0 };
+      let webSrcTotal = 0, tokenTotal = 0;
+      for (const it of catalog) {
+        if (catCounts[it.category] !== undefined) catCounts[it.category]++;
+        const p = REUSE[it.id];
+        if (hasWebComponents(p)) webSrcTotal++;
+        if (p?.tokens?.cssVars?.length) tokenTotal++;
+      }
+      for (const [k, v] of Object.entries(catCounts)) {
+        const el = document.getElementById("cnt-cat-" + k);
+        if (el) el.textContent = String(v);
+      }
+
+      document.getElementById("dockTotal").textContent = String(filteredCount ?? catalog.length);
+
+      const favBadge = document.getElementById("dockFavCount");
+      favBadge.textContent = String(favorites.length);
+      favBadge.style.display = favorites.length ? "inline-flex" : "none";
+      document.getElementById("dockFavorites").classList.toggle("active", ui.onlyFav);
+      document.getElementById("dockGallery").classList.toggle("active", !ui.onlyFav && !anyOverlayOpen());
+
+      const cmpBadge = document.getElementById("dockCmpCount");
+      cmpBadge.textContent = String(compareIds.length);
+      cmpBadge.style.display = compareIds.length ? "inline-flex" : "none";
+
+      updateChromeLabels();
+      document.getElementById("headerMeta").textContent =
+        `${catalog.length} 个开源项目 · ${webSrcTotal} 个含 Web 组件源码 · ${tokenTotal} 套配色 Token`;
+    }
+
+    function renderIntentRow(intent) {
+      const box = document.getElementById("intentTokensOrHints");
+      const hasFilters = intent.tokens.length > 0 || ui.facets.length > 0 || ui.onlyFav;
+      if (hasFilters) {
+        const pills = [];
+        if (ui.onlyFav) pills.push(`<span class="token-pill">视图: 我的收藏 (${favorites.length})</span>`);
+        ui.facets.forEach((f) => {
+          const btn = document.querySelector(`[data-facet="${f}"]`);
+          if (btn) pills.push(`<span class="token-pill">快筛: ${esc(btn.textContent.trim())}</span>`);
+        });
+        intent.tokens.forEach((t) => pills.push(`<span class="token-pill">${esc(t.label)}</span>`));
+        box.innerHTML = pills.join("") + `<button type="button" class="suggest-chip" id="btnClearQuery">重置全部筛选</button>`;
+        const clr = document.getElementById("btnClearQuery");
+        if (clr) {
+          clr.onclick = () => {
+            ui.query = "";
+            ui.facets = [];
+            ui.onlyFav = false;
+            document.getElementById("intentInput").value = "";
+            applyPrefsToUi();
+            visibleLimit = PAGE_BATCH;
+            render();
+          };
+        }
+      } else {
+        box.innerHTML = INTENT_PRESETS.map((p) =>
+          `<button type="button" class="suggest-chip" data-preset="${esc(p)}">${esc(p)}</button>`
+        ).join("");
+      }
+    }
+
+    function renderBlueprintFrame(item, prof) {
+      const stack = [...(prof?.framework || []), ...(prof?.styling || []), item.language || ""].filter(Boolean).slice(0, 3);
+      const comps = (prof?.components || []).slice(0, 3);
+      const colors = ((prof?.tokens && prof.tokens.cssVars) || []).filter((v) => isColorValue(v.v)).slice(0, 6);
+      return `
+        <div class="frame-blueprint">
+          <div class="bp-head">
+            <span>Architecture & Code Specimen</span>
+            <span>${esc(stack.join(" · ") || item.role)}</span>
+          </div>
+          <div class="bp-files">
+            ${comps.length
+              ? comps.map((c) => `<div class="bp-file">├─ ${esc(c.relPath)}</div>`).join("")
+              : `<div class="bp-file">├─ ${esc(item.repo)} (${esc(item.role)})</div>`}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;">
+            <span>点击查看完整复用指南与 AI Prompt</span>
+            ${colors.length ? `<span class="mini-palette">${colors.map((v) => `<i class="mini-dot" style="background:${esc(swatchCssColor(v.v))}"></i>`).join("")}</span>` : ""}
+          </div>
+        </div>`;
+    }
+
+    function renderCardHtml(item, idx) {
+      const p = REUSE[item.id];
+      const imgs = orderedImages(item, true);
+      const curIdx = Math.min(cardImgPos[item.id] || 0, Math.max(0, imgs.length - 1));
+      const curImg = imgs[curIdx];
+      const isFav = favorites.includes(item.id);
+      const isCmp = compareIds.includes(item.id);
+      const lic = getLicenseInfo(item, p);
+      const hp = normalizeUrl(item.homepage);
+
+      const hasAnyGif = item.hasGif || imgs.some((i) => i.type === "gif");
+      const isCurGif = curImg && curImg.type === "gif";
+      const displaySrc = curImg ? (isCurGif && curImg.poster ? curImg.poster : curImg.path) : "";
+      const imgLoadingAttr = idx < 6 ? `fetchpriority="high" decoding="async"` : `loading="lazy" decoding="async"`;
+
+      const mediaLabel = curImg
+        ? (isCurGif ? (curImg.poster ? "GIF · 悬停播放" : "GIF") : curImg.source === "live" ? "Live" : "README")
+        : "";
+
+      const stackChips = p
+        ? [...new Set([...(p.framework || []), ...(p.styling || []), ...(p.shadcn ? ["shadcn/ui"] : []), ...(p.uiKit || [])])].filter(Boolean).slice(0, 3)
+        : (item.tags || []).slice(0, 3);
+
+      const vars = (p?.tokens && p.tokens.cssVars) || [];
+      const hasTw = !!(p?.tokens && (p.tokens.tailwindTheme || "").trim());
+      const colorSwatches = vars.filter((v) => isColorValue(v.v)).slice(0, 5);
+      const comps = p?.components || [];
+      const webCompCount = comps.filter((c) => getCompKind(c) === "web").length;
+      const uiCompCount = comps.filter((c) => { const k = getCompKind(c); return k === "web" || k === "native" || k === "ui-logic"; }).length;
+      const assetLabel = webCompCount > 0
+        ? `${webCompCount} 组件源码`
+        : uiCompCount > 0
+        ? `${uiCompCount} UI 源码`
+        : vars.length > 0
+        ? `${vars.length} Token`
+        : hasTw
+        ? `Tailwind 主题`
+        : "";
+      const quickNpm = (p?.npmPackages && p.npmPackages.length) ? p.npmPackages[0].install : "";
+
+      const scrubHtml = imgs.length > 1
+        ? `<div class="scrub-bar">${imgs.map((_, i) => `<span class="scrub-seg${i === curIdx ? " active" : ""}"></span>`).join("")}</div>`
+        : "";
+
+      return `
+        <article class="specimen" data-id="${esc(item.id)}" data-idx="${idx}">
+          <div class="frame" data-scrub-id="${esc(item.id)}" data-img-count="${imgs.length}">
+            <button type="button" class="frame-hit" data-open-focus="${idx}" aria-label="打开 ${esc(item.name)} 代码复用与详情工作台"></button>
+            ${curImg
+              ? `<img ${imgLoadingAttr} src="./${esc(displaySrc)}" ${isCurGif && curImg.poster ? `data-gif-src="./${esc(curImg.path)}" data-poster-src="./${esc(curImg.poster)}"` : ""} alt="${esc(item.name)} 界面截图" />`
+              : renderBlueprintFrame(item, p)}
+            <div class="frame-hud-top">
+              <div style="display:flex;gap:5px;">
+                ${curImg ? `<span class="media-chip${(isCurGif || hasAnyGif) ? " gif" : ""}">${mediaLabel}${imgs.length > 1 ? ` · ${curIdx + 1}/${imgs.length}` : ""}</span>` : ""}
+              </div>
+              <div style="display:flex;gap:5px;">
+                ${isFav ? `<span class="status-pill fav">已收藏</span>` : ""}
+                ${isCmp ? `<span class="status-pill compare">对比中</span>` : ""}
+              </div>
+            </div>
+            <div class="hover-actions">
+              <button type="button" class="ha-btn${isFav ? " active-fav" : ""}" data-fav="${esc(item.id)}" aria-pressed="${isFav ? "true" : "false"}" aria-label="${isFav ? "取消收藏 " : "收藏 "}${esc(item.name)}" title="收藏候选项目">
+                ${isFav ? "★ 已收藏" : "☆ 收藏"}
+              </button>
+              <button type="button" class="ha-btn${isCmp ? " active-compare" : ""}" data-cmp="${esc(item.id)}" aria-pressed="${isCmp ? "true" : "false"}" aria-label="把 ${esc(item.name)} 加入并排对比" title="加入并排对比">
+                对比
+              </button>
+            </div>
+            ${scrubHtml}
+          </div>
+
+          <div class="card-body">
+            <div class="caption-top">
+              <div class="caption-title">
+                <span class="caption-name" title="${esc(item.repo)}">${esc(item.name)}</span>
+                <span class="caption-role">${esc(item.role)}</span>
+              </div>
+              <div class="caption-right">
+                <span class="lic-badge ${lic.tier}" title="${esc(lic.guide)}"><span class="lic-dot" aria-hidden="true"></span>${esc(lic.short)}</span>
+                <span>★ ${fmtStars(item.stars)}</span>
+              </div>
+            </div>
+
+            <p class="caption-summary">${esc(item.summary)}</p>
+
+            <div class="card-meta-bar">
+              <div class="stack-pills">
+                ${stackChips.map((t) => `<span class="stack-pill">${esc(t)}</span>`).join("")}
+              </div>
+              <div class="asset-strip">
+                ${colorSwatches.length ? `<span class="mini-palette" title="已提取 ${vars.length} 个设计变量">${colorSwatches.map((v) => `<i class="mini-dot" style="background:${esc(swatchCssColor(v.v))}"></i>`).join("")}</span>` : ""}
+                ${assetLabel ? `<span>${assetLabel}</span>` : ""}
+              </div>
+            </div>
+
+            ${quickNpm ? `
+              <div class="quick-cmd">
+                <code title="${esc(quickNpm)}">${esc(quickNpm)}</code>
+                <button type="button" data-quick-copy="${esc(quickNpm)}" aria-label="复制 ${esc(item.name)} 的 npm 安装命令">复制装包</button>
+              </div>` : ""}
+
+            <div class="card-actions">
+              <button type="button" class="card-btn primary" data-card-prompt="${esc(item.id)}">复制 AI 复刻 Prompt</button>
+              <button type="button" class="card-btn" data-open-reuse="${idx}">源码 &amp; 复用</button>
+              ${hp
+                ? `<a class="card-btn" href="${esc(hp)}" target="_blank" rel="noopener" aria-label="打开 ${esc(item.name)} 在线 Demo">Demo ↗</a>`
+                : `<a class="card-btn" href="${esc(item.url)}" target="_blank" rel="noopener" aria-label="打开 ${esc(item.name)} GitHub 仓库">GitHub ↗</a>`}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      savePrefs();
+      const { list, intent } = getFiltered();
+      renderIntentRow(intent);
+      updateCounters(list.length);
+
+      const grid = document.getElementById("grid");
+      const moreBar = document.getElementById("loadMoreBar");
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--ink-tertiary);">
+            <div style="font-size:15px;font-weight:650;color:var(--ink);margin-bottom:6px;">没有匹配当前筛选条件的开源项目</div>
+            <div style="font-size:13px;margin-bottom:14px;">试试放宽关键词、取消部分干货快筛标签，或切换到「全部」分类。</div>
+            <button type="button" class="studio-btn solid" id="btnEmptyReset">清空筛选条件</button>
+          </div>`;
+        moreBar.style.display = "none";
+        const rst = document.getElementById("btnEmptyReset");
+        if (rst) {
+          rst.onclick = () => {
+            ui.query = "";
+            ui.cat = "all";
+            ui.facets = [];
+            ui.onlyFav = false;
+            document.getElementById("intentInput").value = "";
+            applyPrefsToUi();
+            visibleLimit = PAGE_BATCH;
+            render();
+          };
+        }
+        return;
+      }
+
+      const shown = list.slice(0, visibleLimit);
+      grid.innerHTML = shown.map((item, idx) => renderCardHtml(item, idx)).join("");
+
+      if (shown.length < list.length) {
+        moreBar.style.display = "flex";
+        document.getElementById("loadMoreStat").textContent = `当前已展示 ${shown.length} / ${list.length} 个项目（向下滚动自动加载）`;
+      } else {
+        moreBar.style.display = "none";
+      }
+    }
+
+    /* =====================================================================
+       FAVORITES & COMPARE ACTIONS
+    ===================================================================== */
+    function toggleFavorite(id) {
+      const idx = favorites.indexOf(id);
+      if (idx >= 0) {
+        favorites.splice(idx, 1);
+        toast("已移出我的收藏");
+      } else {
+        favorites.push(id);
+        toast("已加入我的收藏");
+      }
+      saveFavorites();
+      render();
+      if (document.getElementById("focusOverlay").classList.contains("open")) renderFocusHeaderState();
+      if (document.getElementById("compareOverlay").classList.contains("open")) renderCompare();
+    }
+
+    function toggleCompare(id) {
+      const idx = compareIds.indexOf(id);
+      if (idx >= 0) {
+        compareIds.splice(idx, 1);
+      } else {
+        if (compareIds.length >= 4) {
+          toast("并排对比最多同时放置 4 个项目");
+          return;
+        }
+        compareIds.push(id);
+        toast(`已加入并排对比（${compareIds.length}/4）`);
+      }
+      render();
+      if (document.getElementById("compareOverlay").classList.contains("open")) renderCompare();
+      if (document.getElementById("focusOverlay").classList.contains("open")) renderFocusHeaderState();
+    }
+
+    /* =====================================================================
+       ACCESSIBLE OVERLAY FOCUS & INERT BACKGROUND MANAGEMENT
+    ===================================================================== */
+    const OVERLAY_IDS = ["focusOverlay", "compareOverlay", "exportSheet"];
+    let overlayReturnFocus = null;
+
+    function anyOverlayOpen() {
+      return OVERLAY_IDS.some((id) => document.getElementById(id)?.classList.contains("open"));
+    }
+
+    function syncBackgroundInert() {
+      const on = anyOverlayOpen();
+      [".topbar", "main.canvas", "footer.canvas-foot", ".dock"].forEach((s) => {
+        const el = document.querySelector(s);
+        if (el) el.toggleAttribute("inert", on);
+      });
+    }
+
+    function focusablesIn(root) {
+      return [...root.querySelectorAll(
+        'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+      )].filter((el) => el.getClientRects().length > 0);
+    }
+
+    function captureReturnFocus() {
+      if (anyOverlayOpen()) return;
+      const el = document.activeElement;
+      if (!el || el === document.body) { overlayReturnFocus = null; return; }
+      const card = el.closest?.("[data-id]");
+      overlayReturnFocus = card
+        ? { sel: `[data-id="${card.dataset.id}"] .frame-hit` }
+        : { el };
+    }
+
+    function restoreReturnFocus() {
+      if (anyOverlayOpen()) return;
+      const t = overlayReturnFocus;
+      overlayReturnFocus = null;
+      if (!t) return;
+      const target = t.sel ? document.querySelector(t.sel) : t.el;
+      if (target && document.contains(target)) target.focus();
+    }
+
+    function openOverlayUi(overlayEl, firstSel, skipCapture = false) {
+      if (!skipCapture) captureReturnFocus();
+      overlayEl.classList.add("open");
+      syncBackgroundInert();
+      const first = firstSel ? overlayEl.querySelector(firstSel) : null;
+      (first || overlayEl).focus?.();
+    }
+
+    function closeOverlayUi(overlayEl, beforeRestore) {
+      overlayEl.classList.remove("open");
+      if (typeof beforeRestore === "function") beforeRestore();
+      syncBackgroundInert();
+      restoreReturnFocus();
+    }
+
+    function trapTab(e) {
+      if (e.key !== "Tab") return;
+      const openEl = OVERLAY_IDS.map((id) => document.getElementById(id)).find((el) => el && el.classList.contains("open"));
+      if (!openEl) return;
+      const list = focusablesIn(openEl);
+      if (!list.length) { e.preventDefault(); return; }
+      const first = list[0], last = list[list.length - 1];
+      const active = document.activeElement;
+      if (!openEl.contains(active)) { e.preventDefault(); first.focus(); return; }
+      if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    }
+
+    /* =====================================================================
+       DETAIL & 5-WAY CODE REUSE WORKBENCH
+    ===================================================================== */
+    function openFocus(startIdx = 0, scrollToReuse = false) {
+      const { list } = getFiltered();
+      if (!list.length) { toast("当前项目列表为空"); return; }
+      ui.focusList = list;
+      ui.focusIdx = Math.max(0, Math.min(startIdx, list.length - 1));
+      ui.focusImgIdx = 0;
+      const switching = anyOverlayOpen();
+      if (!switching) captureReturnFocus();
+      document.getElementById("compareOverlay").classList.remove("open");
+      openOverlayUi(document.getElementById("focusOverlay"), "#btnCloseFocus", true);
+      renderFocus();
+      if (scrollToReuse) {
+        const rp = document.getElementById("reusePanel");
+        if (rp) setTimeout(() => rp.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+      }
+    }
+
+    function closeFocus() {
+      closeOverlayUi(document.getElementById("focusOverlay"), () => {
+        render();
+      });
+    }
+
+    function renderFocusHeaderState() {
+      const item = ui.focusList[ui.focusIdx];
+      if (!item) return;
+      const isFav = favorites.includes(item.id);
+      const favBtn = document.getElementById("btnFocusFav");
+      favBtn.textContent = isFav ? "★ 已收藏 (S)" : "☆ 收藏项目 (S)";
+      favBtn.classList.toggle("active", isFav);
+
+      const isCmp = compareIds.includes(item.id);
+      const cmpBtn = document.getElementById("btnFocusCompare");
+      cmpBtn.textContent = isCmp ? "已加入对比 (C)" : "加入对比 (C)";
+      cmpBtn.classList.toggle("active", isCmp);
+    }
+
+    function renderFocus() {
+      const item = ui.focusList[ui.focusIdx];
+      if (!item) return;
+      const imgs = orderedImages(item, false);
+      ui.focusImgIdx = Math.max(0, Math.min(ui.focusImgIdx, Math.max(0, imgs.length - 1)));
+      const curImg = imgs[ui.focusImgIdx];
+      const p = REUSE[item.id];
+
+      document.getElementById("focusProgress").textContent = `${ui.focusIdx + 1} / ${ui.focusList.length}`;
+      document.getElementById("btnFocusPrev").disabled = ui.focusIdx <= 0;
+      document.getElementById("btnFocusNext").disabled = ui.focusIdx >= ui.focusList.length - 1;
+      document.getElementById("insCategory").textContent = `${CAT_LABELS[item.category] || item.category} · ${item.role}`;
+      document.getElementById("insTitle").textContent = item.name;
+      document.getElementById("insMeta").textContent = `${item.repo} · ★ ${fmtStars(item.stars)} · ${item.language || "Web"} · 更新于 ${item.pushed_at || "近期"}`;
+      document.getElementById("insSummary").textContent = item.summary;
+      document.getElementById("insDesc").textContent = item.description || "";
+
+      const hp = normalizeUrl(item.homepage);
+      document.getElementById("insLinks").innerHTML = `
+        ${hp ? `<a class="studio-btn solid" href="${esc(hp)}" target="_blank" rel="noopener">打开 Live Demo ↗</a>` : ""}
+        <a class="studio-btn" href="${esc(item.url)}" target="_blank" rel="noopener">GitHub 源码仓库 ↗</a>
+      `;
+
+      const canvas = document.getElementById("focusCanvas");
+      canvas.innerHTML = curImg
+        ? `<img src="./${esc(curImg.path)}" alt="${esc(item.name)} 界面大图" />`
+        : renderBlueprintFrame(item, p);
+
+      document.getElementById("focusFilmstrip").innerHTML = imgs.map((im, i) => `
+        <button type="button" class="film-thumb ${i === ui.focusImgIdx ? "active" : ""}" data-fimg="${i}">
+          <img src="./${esc(im.poster || im.path)}" alt="${esc(im.label || item.name)}" />
+          <span class="film-cap">${esc(im.label || (im.type === "gif" ? "GIF 动图" : "截图"))}</span>
+        </button>
+      `).join("");
+
+      renderFocusHeaderState();
+      renderReusePanel(item);
+    }
+
+    function ensureReuseSources(id, cb) {
+      if (REUSE_SRC[id]) { cb(REUSE_SRC[id]); return; }
+      if (reusePending[id]) { reusePending[id].push(cb); return; }
+      reusePending[id] = [cb];
+      const s = document.createElement("script");
+      s.id = "reuse-src-" + id;
+      s.src = "./data/reuse-sources/" + id + ".js";
+      s.onload = () => {
+        const srcs = window.REUSE_SOURCES[id] || {};
+        const cbs = reusePending[id] || [];
+        delete reusePending[id];
+        cbs.forEach((f) => f(srcs));
+      };
+      s.onerror = () => {
+        s.remove();
+        const cbs = reusePending[id] || [];
+        delete reusePending[id];
+        cbs.forEach((f) => f({}));
+      };
+      document.head.appendChild(s);
+    }
+
+    function renderReusePanel(item) {
+      const panel = document.getElementById("reusePanel");
+      const body = document.getElementById("reuseBody");
+      const prof = REUSE[item.id] || {};
+      panel.style.display = "flex";
+      reuseEl.panel = panel;
+      reuseEl.body = body;
+      reuseEl.item = item;
+      reuseEl.prof = prof;
+
+      const lic = getLicenseInfo(item, prof);
+      const chips = [...new Set([...(prof.framework || []), ...(prof.styling || []), ...(prof.uiKit || []), ...(prof.shadcn ? ["shadcn/ui"] : []), ...(item.tags || [])])]
+        .filter(Boolean)
+        .map((t) => `<span class="reuse-chip">${esc(t)}</span>`)
+        .join("");
+
+      let html = "";
+
+      // Module 1: Tech Stack & License Traffic Light
+      html += `
+        <div class="reuse-box">
+          <p class="reuse-title">
+            <span>技术栈速览与开源协议</span>
+            <span class="lic-badge ${lic.tier}"><span class="lic-dot" aria-hidden="true"></span>${esc(lic.raw)}</span>
+          </p>
+          ${chips ? `<div class="reuse-chips">${chips}</div>` : ""}
+          <div class="lic-guide ${lic.tier}">${esc(lic.guide)}</div>
+        </div>`;
+
+      // Module 2: 3-Mode AI Prompt Generator + Target Stack Selector + Live Preview
+      html += `
+        <div class="reuse-box">
+          <p class="reuse-title">
+            <span>方式一：一键复制 AI 编程提示词</span>
+            <span class="reuse-sub">无需填空 · 直喂 AI</span>
+          </p>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="reuse-sub" style="white-space:nowrap;">迁移到我的栈：</span>
+            <div class="select-wrap" style="flex:1;min-width:180px;">
+              <select id="targetStackSelect" aria-label="选择要迁移到的目标前端技术栈" style="width:100%;height:30px;font-size:11.5px;">
+                <option value="auto" ${targetStack === "auto" ? "selected" : ""}>自动识别我当前项目技术栈</option>
+                <option value="next-shadcn" ${targetStack === "next-shadcn" ? "selected" : ""}>Next.js + Tailwind + shadcn/ui</option>
+                <option value="react-tw" ${targetStack === "react-tw" ? "selected" : ""}>React 18 + Vite + Tailwind CSS</option>
+                <option value="vue3-tw" ${targetStack === "vue3-tw" ? "selected" : ""}>Vue 3 + Vite + Tailwind CSS</option>
+                <option value="html-css" ${targetStack === "html-css" ? "selected" : ""}>原生 HTML + CSS + JS</option>
+              </select>
+            </div>
+          </div>
+          <div class="prompt-tabs" role="tablist" aria-label="AI 提示词模式">
+            <button type="button" role="tab" class="ptab ${promptMode === "ui" ? "active" : ""}" aria-selected="${promptMode === "ui"}" data-pmode="ui">界面风格复刻</button>
+            <button type="button" role="tab" class="ptab ${promptMode === "migrate" ? "active" : ""}" aria-selected="${promptMode === "migrate"}" data-pmode="migrate">组件源码移植</button>
+            <button type="button" role="tab" class="ptab ${promptMode === "rules" ? "active" : ""}" aria-selected="${promptMode === "rules"}" data-pmode="rules">.cursorrules 规范</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="studio-btn solid" id="btnCopyActivePrompt" style="flex:1;">
+              ${promptMode === "ui" ? "复制界面风格复刻 Prompt" : promptMode === "migrate" ? "复制组件源码移植 Prompt" : "复制 .cursorrules 设计规范"}
+            </button>
+            <button type="button" class="studio-btn" id="btnTogglePromptPreview" aria-expanded="false">预览内容</button>
+          </div>
+          ${promptMode !== "migrate" ? `<button type="button" class="studio-btn" id="btnCopyMigratePrompt" style="width:100%;">一键打包复制：组件移植 Prompt（含真实源码）</button>` : `<span id="btnCopyMigratePrompt" style="display:none;"></span>`}
+          <pre class="reuse-src" id="promptPreviewBox"></pre>
+        </div>`;
+
+      // Module 3: Quickstart CLI (npm / shadcn / shallow git clone)
+      const cloneCmd = getQuickCloneCmd(item, prof);
+      html += `<div class="reuse-box"><p class="reuse-title"><span>方式二：直接装包或本地一键跑起来</span></p>`;
+      if (prof.npmPackages && prof.npmPackages.length) {
+        html += prof.npmPackages.map((np) =>
+          `<div class="reuse-cmd"><code>${esc(np.install)}</code><button type="button" data-reuse-copy="${esc(np.install)}">复制装包</button></div>` +
+          `<p class="reuse-sub">官方 npm 包：${esc(np.name)} · 最新 v${esc(np.latest || "latest")}</p>`
+        ).join("");
+      } else if (prof.shadcn) {
+        html += `<div class="reuse-cmd"><code>npx shadcn@latest add &lt;组件名&gt;</code><button type="button" data-reuse-copy="npx shadcn@latest add ">复制命令</button></div>` +
+          `<p class="reuse-sub">基于 shadcn/ui 体系，可直接用 shadcn CLI 拉取同款基础组件。</p>`;
+      }
+      html += `<div class="reuse-cmd"><code>${esc(cloneCmd)}</code><button type="button" data-reuse-copy="${esc(cloneCmd)}">复制克隆</button></div>` +
+        `<p class="reuse-sub">已加 --depth 1 浅克隆，免去下载多年历史提交，最快速度在本地跑起来体验。</p></div>`;
+
+      // Module 4: Design Tokens (CSS Variables + Tailwind Theme)
+      const vars = (prof.tokens && prof.tokens.cssVars) || [];
+      const twTheme = (prof.tokens && prof.tokens.tailwindTheme || "").trim();
+      if (vars.length || twTheme) {
+        const sw = vars.filter((v) => isColorValue(v.v)).slice(0, 15)
+          .map((v) => `<button type="button" class="reuse-sw" data-copy-var="${esc(`${v.n}: ${v.v};`)}" title="点击复制 ${esc(v.n)}: ${esc(v.v)}"><i style="background:${esc(swatchCssColor(v.v))}"></i><b>${esc(v.n.replace(/^--/, ""))}</b></button>`).join("");
+        html += `
+          <div class="reuse-box">
+            <p class="reuse-title">
+              <span>方式三：设计 Token 色卡与主题代码</span>
+              <span class="reuse-sub">${vars.length ? `${vars.length} 个 CSS 变量` : "Tailwind 配置"}</span>
+            </p>
+            ${sw ? `<div class="reuse-sw-grid">${sw}</div><p class="reuse-sub">点任意色块可单独复制该变量；或下方一键复制整套主题：</p>` : ""}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${vars.length ? `<button type="button" class="studio-btn" data-reuse-copycss style="flex:1;">复制全部 CSS 变量</button>` : ""}
+              ${twTheme ? `<button type="button" class="studio-btn" data-reuse-copytw style="flex:1;">复制 Tailwind 主题</button>` : ""}
+            </div>
+          </div>`;
+      }
+
+      // Module 5: Extracted Component Source Files
+      const comps = prof.components || [];
+      const branch = prof.branch || item.default_branch || "main";
+      if (comps.length) {
+        const webCnt = comps.filter((c) => getCompKind(c) === "web").length;
+        html += `
+          <div class="reuse-box">
+            <p class="reuse-title">
+              <span>方式四：核心源码（${comps.length} 个关键文件）</span>
+              <span class="reuse-sub">${webCnt ? `${webCnt} 个 Web 组件` : "点击展开源码"}</span>
+            </p>
+            ${comps.map((c, i) => {
+              const kind = getCompKind(c);
+              const rawLink = `${item.url}/blob/${encodeURIComponent(branch)}/${c.relPath.split("/").map(encodeURIComponent).join("/")}`;
+              return `
+                <div class="reuse-file" data-file="${i}">
+                  <button type="button" class="reuse-file-head" data-reuse-expand="${i}" aria-expanded="false" aria-label="展开 ${esc(c.basename)} 源码">
+                    <span class="caret" aria-hidden="true">▸</span>
+                    <span class="reuse-file-name" title="${esc(c.relPath)}">${esc(c.basename)}</span>
+                    <span class="kind-tag ${kind === "web" ? "web" : ""}">${getCompKindLabel(kind)}</span>
+                    <span class="reuse-file-meta">${c.lines} 行${c.truncated ? " · 节选" : ""}</span>
+                  </button>
+                  <pre class="reuse-src code-nowrap" data-reuse-src="${i}"></pre>
+                  <div class="reuse-actions" data-reuse-actions="${i}">
+                    <button type="button" class="studio-btn solid" data-reuse-copysingle="${i}">复制此组件 + AI 移植指令</button>
+                    <button type="button" class="studio-btn" data-reuse-copysrc="${i}">仅复制纯净源码</button>
+                    <a class="studio-btn" href="${esc(rawLink)}" target="_blank" rel="noopener">GitHub 原文件 ↗</a>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>`;
+      }
+
+      body.innerHTML = html;
+    }
+
+    function copyMigrationWithSources(item, prof, onlyComp = null) {
+      const p = prof || REUSE[item.id] || {};
+      const hasComps = onlyComp ? true : (p.components || []).length > 0;
+      if (!hasComps) {
+        reuseCopy(buildMigrationPrompt(item, p, {}, null), "已复制组件移植 Prompt");
+        return;
+      }
+      const partialMsg = "已复制移植 Prompt（本地源码分片未命中，已附仓库路径）";
+      const okMsg = onlyComp ? `已复制 ${onlyComp.basename} 源码与 AI 移植指令` : "已复制组件移植 Prompt（含真实源码）";
+      const srcsNow = REUSE_SRC[item.id];
+      if (srcsNow) {
+        reuseCopy(buildMigrationPrompt(item, p, srcsNow, onlyComp), Object.keys(srcsNow).length ? okMsg : partialMsg);
+      } else {
+        toast("正在加载组件源码并打包 Prompt…");
+        ensureReuseSources(item.id, (srcs) => {
+          reuseCopy(buildMigrationPrompt(item, p, srcs, onlyComp), Object.keys(srcs || {}).length ? okMsg : partialMsg);
+        });
+      }
+    }
+
+    /* =====================================================================
+       SIDE-BY-SIDE COMPARE MATRIX
+    ===================================================================== */
+    function openCompare() {
+      const switching = anyOverlayOpen();
+      if (!switching) captureReturnFocus();
+      document.getElementById("focusOverlay").classList.remove("open");
+      openOverlayUi(document.getElementById("compareOverlay"), "#btnCloseCompare", true);
+      renderCompare();
+    }
+
+    function closeCompare() {
+      closeOverlayUi(document.getElementById("compareOverlay"), () => {
+        render();
+      });
+    }
+
+    function renderCompare() {
+      const grid = document.getElementById("compareGrid");
+      const items = compareIds.map((id) => catalog.find((x) => x.id === id)).filter(Boolean);
+      const fusionBtn = document.getElementById("btnFusionPrompt");
+      if (fusionBtn) fusionBtn.disabled = items.length < 2;
+
+      if (!items.length) {
+        grid.style.setProperty("--cmp-cols", "1");
+        grid.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink-tertiary);padding:80px 20px;text-align:center;">
+            <div style="font-size:15px;font-weight:650;color:var(--ink);">并排对比槽为空</div>
+            <div style="font-size:13px;">在项目卡片右上角点「对比」（或详情页按 C 键），即可将 2~4 个候选项目放在同屏横向比对技术栈、配色与协议，还能一键生成多项目融合 Prompt。</div>
+          </div>`;
+        return;
+      }
+
+      grid.style.setProperty("--cmp-cols", String(Math.min(items.length, 4)));
+      grid.innerHTML = items.map((item) => {
+        const p = REUSE[item.id] || {};
+        const imgs = orderedImages(item, false);
+        const im = imgs[0];
+        const isFav = favorites.includes(item.id);
+        const hp = normalizeUrl(item.homepage);
+        const lic = getLicenseInfo(item, p);
+        const stack = [...new Set([...(p.framework || []), ...(p.styling || []), ...(p.shadcn ? ["shadcn/ui"] : []), ...(p.uiKit || [])])].filter(Boolean);
+        const colors = ((p.tokens && p.tokens.cssVars) || []).filter((v) => isColorValue(v.v)).slice(0, 8);
+        const compCnt = (p.components || []).length;
+        const varCnt = ((p.tokens && p.tokens.cssVars) || []).length;
+
+        return `
+          <div class="cmp-col">
+            <div class="cmp-shot">
+              ${im ? `<img id="cmp-img-${esc(item.id)}" src="./${esc(im.path)}" alt="${esc(item.name)} 界面截图" />` : renderBlueprintFrame(item, p)}
+            </div>
+            ${imgs.length > 1 ? `<div style="display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--hairline);background:var(--bg);overflow-x:auto;">${imgs.map((x, idx) => `<button type="button" data-cmp-sw="${esc(item.id)}" data-cmp-src="./${esc(x.path)}" aria-label="切换 ${esc(item.name)} 截图 ${idx + 1}" style="width:68px;height:42px;padding:0;background:none;cursor:pointer;border-radius:6px;overflow:hidden;border:1px solid var(--hairline-strong);flex-shrink:0;opacity:${idx === 0 ? 1 : .62};"><img src="./${esc(x.poster || x.path)}" alt="${esc(item.name)}" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" /></button>`).join("")}</div>` : ""}
+            <div class="cmp-meta">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <div style="font-size:15px;font-weight:700;">${esc(item.name)}</div>
+                  <div style="font-size:12px;color:var(--ink-tertiary);">${esc(item.repo)} · ★ ${fmtStars(item.stars)}</div>
+                </div>
+                <button type="button" class="icon-btn" data-rm-cmp="${esc(item.id)}" style="font-size:12px;">移出</button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="lic-badge ${lic.tier}"><span class="lic-dot" aria-hidden="true"></span>${esc(lic.short)}</span>
+                <span class="reuse-chip">${esc(CAT_LABELS[item.category] || item.category)}</span>
+                <span class="reuse-chip">${compCnt} 源码 · ${varCnt} Token</span>
+              </div>
+
+              <div style="font-size:12.5px;color:var(--ink-secondary);line-height:1.52;">${esc(item.summary)}</div>
+
+              ${stack.length ? `<div class="reuse-chips">${stack.slice(0, 6).map((t) => `<span class="reuse-chip">${esc(t)}</span>`).join("")}</div>` : ""}
+
+              ${colors.length ? `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${colors.map((v) => `<span title="${esc(v.n)}: ${esc(v.v)}" style="width:18px;height:18px;border-radius:5px;border:1px solid var(--hairline-strong);background:${esc(swatchCssColor(v.v))};display:inline-block;"></span>`).join("")}</div>` : ""}
+
+              <div style="margin-top:auto;display:flex;gap:6px;padding-top:10px;border-top:1px solid var(--hairline);flex-wrap:wrap;">
+                <button type="button" class="studio-btn solid" data-cmp-prompt="${esc(item.id)}" style="flex:1;">复制 AI Prompt</button>
+                <button type="button" class="studio-btn" data-cmp-fav="${esc(item.id)}">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
+                ${hp ? `<a class="studio-btn" href="${esc(hp)}" target="_blank" rel="noopener">Demo ↗</a>` : ""}
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    /* =====================================================================
+       STUDENT EXPORT & SHARE SHEET
+    ===================================================================== */
+    function updateExportSummary() {
+      const { list } = getFiltered();
+      const favCnt = favorites.length;
+      const cmpCnt = compareIds.length;
+      const topCnt = Math.min(12, list.length);
+
+      document.getElementById("scopeFavText").textContent = `我的收藏项目（${favCnt} 个）`;
+      document.getElementById("scopeCompareText").textContent = `当前并排对比槽项目（${cmpCnt} 个）`;
+      document.getElementById("scopeFilteredText").textContent = `当前筛选结果前 ${topCnt} 个项目`;
+
+      if (favCnt > 0) document.getElementById("scopeFav").checked = true;
+      else if (cmpCnt > 0) document.getElementById("scopeCompare").checked = true;
+      else document.getElementById("scopeFiltered").checked = true;
+
+      document.getElementById("exportSummary").textContent =
+        `已收藏 ${favCnt} 个 · 对比槽 ${cmpCnt} 个 · 当前筛选命中 ${list.length} 个`;
+    }
+
+    function getSelectedExportItems() {
+      const scope = document.querySelector('input[name="exportScope"]:checked')?.value || "fav";
+      if (scope === "fav") {
+        const items = favorites.map((id) => catalog.find((x) => x.id === id)).filter(Boolean);
+        if (items.length) return items;
+      }
+      if (scope === "compare") {
+        const items = compareIds.map((id) => catalog.find((x) => x.id === id)).filter(Boolean);
+        if (items.length) return items;
+      }
+      return getFiltered().list.slice(0, 12);
+    }
+
+    function exportMarkdown() {
+      const items = getSelectedExportItems();
+      if (!items.length) { toast("当前没有可导出的项目"); return; }
+      const out = [
+        `# AI-Native 前端开源技术选型与复用清单`,
+        ``,
+        `> 导出日期：${new Date().toISOString().slice(0, 10)} · 共精选 **${items.length}** 个参考项目`,
+        ``,
+      ];
+      items.forEach((it, idx) => {
+        const p = REUSE[it.id] || {};
+        const hp = normalizeUrl(it.homepage);
+        const lic = getLicenseInfo(it, p);
+        const stack = [...new Set([...(p.framework || []), ...(p.styling || []), ...(p.uiKit || []), ...(p.shadcn ? ["shadcn/ui"] : [])])].filter(Boolean);
+        out.push(`## ${idx + 1}. ${it.name}（${it.repo} · ★ ${fmtStars(it.stars)}）`);
+        out.push(`- **业务形态**：${CAT_LABELS[it.category] || it.category} · ${it.role}`);
+        out.push(`- **核心亮点**：${it.summary}`);
+        out.push(`- **仓库与预览**：[GitHub](${it.url})${hp ? ` ｜ [在线 Demo](${hp})` : ""}`);
+        if (stack.length) out.push(`- **技术栈**：${stack.join(" · ")}`);
+        out.push(`- **协议安全提示**：${lic.raw} — ${lic.guide}`);
+        if (p.npmPackages && p.npmPackages.length) {
+          out.push(`- **直接装包**：\`${p.npmPackages[0].install}\``);
+        }
+        out.push(`- **本地极速体验**：\`${getQuickCloneCmd(it, p)}\``);
+        out.push(``);
+      });
+      download("AI-Native-前端技术选型清单.md", out.join("\n"), "text/markdown;charset=utf-8");
+      toast(`已导出 ${items.length} 个项目的选型清单 (.md)`);
+    }
+
+    /* =====================================================================
+       EVENT BINDING & PROGRESSIVE INFINITE BATCH LOADING
+    ===================================================================== */
+    function bindEvents() {
+      // Category Nav
+      document.getElementById("catNav").onclick = (e) => {
+        const b = e.target.closest("[data-cat]");
+        if (!b) return;
+        document.querySelectorAll("#catNav .seg-btn").forEach((k) => k.classList.remove("active"));
+        b.classList.add("active");
+        ui.cat = b.dataset.cat;
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+
+      // Quick Asset & Stack Facets
+      document.getElementById("facetRow").onclick = (e) => {
+        const b = e.target.closest("[data-facet]");
+        if (!b) return;
+        const f = b.dataset.facet;
+        const idx = ui.facets.indexOf(f);
+        if (idx >= 0) ui.facets.splice(idx, 1);
+        else ui.facets.push(f);
+        const on = ui.facets.includes(f);
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+
+      // Favorites Filter Toggle
+      const toggleFavView = () => {
+        ui.onlyFav = !ui.onlyFav;
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+      document.getElementById("btnFavFilter").onclick = toggleFavView;
+      document.getElementById("dockFavorites").onclick = () => {
+        closeFocus();
+        closeCompare();
+        ui.onlyFav = true;
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+      document.getElementById("dockGallery").onclick = () => {
+        closeFocus();
+        closeCompare();
+        ui.onlyFav = false;
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+
+      // Search Input & Presets
+      const intentInput = document.getElementById("intentInput");
+      intentInput.oninput = (e) => {
+        ui.query = e.target.value;
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+      document.getElementById("intentTokensOrHints").onclick = (e) => {
+        const p = e.target.closest("[data-preset]");
+        if (!p) return;
+        ui.query = p.dataset.preset;
+        intentInput.value = ui.query;
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+
+      document.getElementById("sortSelect").onchange = (e) => {
+        ui.sort = e.target.value;
+        visibleLimit = PAGE_BATCH;
+        render();
+      };
+
+      // Cover Mode, Column Density, Narrow Filter Toggle, Theme
+      document.getElementById("btnCoverMode").onclick = () => {
+        ui.coverMode = ui.coverMode === "live" ? "readme" : "live";
+        cardImgPos = {};
+        updateChromeLabels();
+        render();
+      };
+
+      document.getElementById("btnDensity").onclick = () => {
+        ui.cols = ui.cols === 3 ? 4 : ui.cols === 4 ? 2 : 3;
+        document.documentElement.style.setProperty("--cols", String(ui.cols));
+        updateChromeLabels();
+        savePrefs();
+        toast(`已切换为 ${ui.cols} 列视图`);
+      };
+
+      document.getElementById("btnFilters").onclick = () => {
+        const g = document.getElementById("filterGroup");
+        const collapsed = g.classList.toggle("collapsed");
+        document.getElementById("btnFilters").setAttribute("aria-expanded", collapsed ? "false" : "true");
+      };
+
+      document.getElementById("btnTheme").onclick = () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        updateChromeLabels();
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+      };
+
+      // Progressive Batch Buttons + IntersectionObserver
+      document.getElementById("btnLoadMore").onclick = () => {
+        visibleLimit += PAGE_BATCH;
+        render();
+      };
+      document.getElementById("btnLoadAll").onclick = () => {
+        visibleLimit = 10000;
+        render();
+      };
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting) && !anyOverlayOpen()) {
+            const total = getFiltered().list.length;
+            if (visibleLimit < total) {
+              visibleLimit += PAGE_BATCH;
+              render();
+            }
+          }
+        }, { rootMargin: "420px 0px" });
+        io.observe(document.getElementById("loadMoreBar"));
+      }
+
+      // Main Grid Delegated Clicks
+      const grid = document.getElementById("grid");
+      grid.onclick = (e) => {
+        const favBtn = e.target.closest("[data-fav]");
+        if (favBtn) { toggleFavorite(favBtn.dataset.fav); return; }
+
+        const cmpBtn = e.target.closest("[data-cmp]");
+        if (cmpBtn) { toggleCompare(cmpBtn.dataset.cmp); return; }
+
+        const qCopy = e.target.closest("[data-quick-copy]");
+        if (qCopy) { reuseCopy(qCopy.dataset.quickCopy, "已复制 npm 安装命令"); return; }
+
+        const cPrompt = e.target.closest("[data-card-prompt]");
+        if (cPrompt) {
+          const item = catalog.find((x) => x.id === cPrompt.dataset.cardPrompt);
+          if (item) reuseCopy(buildUiReplicationPrompt(item), `已复制 ${item.name} 的 AI 复刻 Prompt`);
+          return;
+        }
+
+        const openReuse = e.target.closest("[data-open-reuse]");
+        if (openReuse) {
+          openFocus(Number(openReuse.dataset.openReuse), true);
+          return;
+        }
+
+        if (e.target.closest("a, button:not(.frame-hit)")) return;
+
+        const openHit = e.target.closest("[data-open-focus]");
+        if (openHit) {
+          openFocus(Number(openHit.dataset.openFocus), false);
+          return;
+        }
+
+        const card = e.target.closest(".specimen[data-idx]");
+        if (card) {
+          const hit = card.querySelector(".frame-hit");
+          (hit || card).focus();
+          openFocus(Number(card.dataset.idx), false);
+        }
+      };
+
+      // Poster-to-GIF On-Demand Hover Activation + Multi-Image Scrubbing
+      grid.addEventListener("mouseover", (e) => {
+        const frame = e.target.closest(".frame");
+        if (!frame) return;
+        const img = frame.querySelector("img[data-gif-src]");
+        if (img && img.getAttribute("src") !== img.dataset.gifSrc) {
+          img.setAttribute("src", img.dataset.gifSrc);
+        }
+      });
+
+      grid.addEventListener("mouseout", (e) => {
+        const frame = e.target.closest(".frame");
+        if (!frame || frame.contains(e.relatedTarget)) return;
+        const img = frame.querySelector("img[data-poster-src]");
+        if (img && img.getAttribute("src") !== img.dataset.posterSrc) {
+          img.setAttribute("src", img.dataset.posterSrc);
+        }
+      });
+
+      grid.addEventListener("mousemove", (e) => {
+        const frame = e.target.closest("[data-scrub-id]");
+        if (!frame) return;
+        const count = Number(frame.dataset.imgCount || 0);
+        if (count <= 1 || e.target.closest(".hover-actions")) return;
+        const rect = frame.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+        const nextIdx = Math.floor(ratio * count);
+        const id = frame.dataset.scrubId;
+        if ((cardImgPos[id] || 0) === nextIdx) return;
+        cardImgPos[id] = nextIdx;
+        const item = catalog.find((x) => x.id === id);
+        if (!item) return;
+        const imgs = orderedImages(item, true);
+        const im = imgs[nextIdx];
+        if (!im) return;
+        const imgEl = frame.querySelector("img");
+        if (imgEl) {
+          imgEl.src = "./" + im.path;
+          if (im.type === "gif" && im.poster) {
+            imgEl.dataset.gifSrc = "./" + im.path;
+            imgEl.dataset.posterSrc = "./" + im.poster;
+          } else {
+            delete imgEl.dataset.gifSrc;
+            delete imgEl.dataset.posterSrc;
+          }
+        }
+        const chip = frame.querySelector(".media-chip");
+        if (chip) {
+          const lbl = im.type === "gif" ? "GIF" : im.source === "live" ? "Live" : "README";
+          chip.classList.toggle("gif", im.type === "gif");
+          chip.textContent = `${lbl} · ${nextIdx + 1}/${count}`;
+        }
+        frame.querySelectorAll(".scrub-seg").forEach((s, i) => s.classList.toggle("active", i === nextIdx));
+      });
+
+      // Dock Openers
+      document.getElementById("dockCompare").onclick = openCompare;
+      document.getElementById("dockExport").onclick = () => {
+        updateExportSummary();
+        openOverlayUi(document.getElementById("exportSheet"), "#btnCloseExport");
+      };
+
+      // Detail Workbench Events
+      document.getElementById("btnCloseFocus").onclick = closeFocus;
+      document.getElementById("btnFocusPrev").onclick = () => {
+        if (ui.focusIdx > 0) { ui.focusIdx--; ui.focusImgIdx = 0; renderFocus(); }
+      };
+      document.getElementById("btnFocusNext").onclick = () => {
+        if (ui.focusIdx < ui.focusList.length - 1) { ui.focusIdx++; ui.focusImgIdx = 0; renderFocus(); }
+      };
+      document.getElementById("btnFocusFav").onclick = () => {
+        const it = ui.focusList[ui.focusIdx];
+        if (it) toggleFavorite(it.id);
+      };
+      document.getElementById("btnFocusCompare").onclick = () => {
+        const it = ui.focusList[ui.focusIdx];
+        if (it) toggleCompare(it.id);
+      };
+      document.getElementById("focusFilmstrip").onclick = (e) => {
+        const b = e.target.closest("[data-fimg]");
+        if (b) { ui.focusImgIdx = Number(b.dataset.fimg); renderFocus(); }
+      };
+
+      // Reuse Workbench Delegated Actions
+      document.getElementById("reuseBody").onchange = (e) => {
+        if (e.target.id === "targetStackSelect") {
+          targetStack = e.target.value;
+          const box = document.getElementById("promptPreviewBox");
+          const it = reuseEl.item, prof = reuseEl.prof;
+          if (box && box.classList.contains("open") && it) {
+            if (promptMode === "ui") box.textContent = buildUiReplicationPrompt(it);
+            else if (promptMode === "rules") box.textContent = buildCursorRulesPrompt(it);
+            else ensureReuseSources(it.id, (srcs) => { box.textContent = buildMigrationPrompt(it, prof, srcs, null); });
+          }
+          toast(`已切换目标技术栈：${e.target.options[e.target.selectedIndex].text}`);
+        }
+      };
+
+      document.getElementById("reuseBody").onclick = (e) => {
+        const it = reuseEl.item, prof = reuseEl.prof;
+        if (!it) return;
+
+        const pmodeBtn = e.target.closest("[data-pmode]");
+        if (pmodeBtn) {
+          promptMode = pmodeBtn.dataset.pmode;
+          renderReusePanel(it);
+          return;
+        }
+
+        if (e.target.closest("#btnCopyActivePrompt")) {
+          if (promptMode === "ui") reuseCopy(buildUiReplicationPrompt(it), "已复制界面风格复刻 Prompt");
+          else if (promptMode === "rules") reuseCopy(buildCursorRulesPrompt(it), "已复制 .cursorrules / DESIGN.md 规范");
+          else copyMigrationWithSources(it, prof, null);
+          return;
+        }
+
+        if (e.target.closest("#btnCopyMigratePrompt")) {
+          copyMigrationWithSources(it, prof, null);
+          return;
+        }
+
+        const prevBtn = e.target.closest("#btnTogglePromptPreview");
+        if (prevBtn) {
+          const box = document.getElementById("promptPreviewBox");
+          if (!box) return;
+          if (box.classList.contains("open")) {
+            box.classList.remove("open");
+            prevBtn.setAttribute("aria-expanded", "false");
+            prevBtn.textContent = "预览内容";
+            return;
+          }
+          box.classList.add("open");
+          prevBtn.setAttribute("aria-expanded", "true");
+          prevBtn.textContent = "收起预览";
+          if (promptMode === "ui") box.textContent = buildUiReplicationPrompt(it);
+          else if (promptMode === "rules") box.textContent = buildCursorRulesPrompt(it);
+          else {
+            box.textContent = "正在加载源码生成预览…";
+            ensureReuseSources(it.id, (srcs) => {
+              box.textContent = buildMigrationPrompt(it, prof, srcs, null);
+            });
+          }
+          return;
+        }
+
+        const copyCmd = e.target.closest("[data-reuse-copy]");
+        if (copyCmd) { reuseCopy(copyCmd.dataset.reuseCopy, "已复制命令"); return; }
+
+        const copyVar = e.target.closest("[data-copy-var]");
+        if (copyVar) { reuseCopy(copyVar.dataset.copyVar, `已复制变量 ${copyVar.dataset.copyVar}`); return; }
+
+        if (e.target.closest("[data-reuse-copycss]")) {
+          const t = prof?.tokens || {};
+          const rawBlock = t.cssBlock || (t.cssVars || []).map((v) => `  ${v.n}: ${v.v};`).join("\n");
+          if (rawBlock) reuseCopy(`:root {\n${rawBlock}\n}`, "已复制 :root CSS 变量");
+          else toast("该项目暂无 CSS 变量");
+          return;
+        }
+
+        if (e.target.closest("[data-reuse-copytw]")) {
+          const tw = (prof?.tokens?.tailwindTheme || "").trim();
+          if (tw) reuseCopy(tw, "已复制 Tailwind 主题配置");
+          else toast("该项目暂无 Tailwind 主题配置");
+          return;
+        }
+
+        const expand = e.target.closest("[data-reuse-expand]");
+        if (expand) {
+          const i = Number(expand.dataset.reuseExpand);
+          const fileDiv = expand.closest(".reuse-file");
+          const pre = fileDiv.querySelector("[data-reuse-src]");
+          const acts = fileDiv.querySelector("[data-reuse-actions]");
+          if (pre.classList.contains("open")) {
+            pre.classList.remove("open");
+            acts.classList.remove("open");
+            expand.setAttribute("aria-expanded", "false");
+            return;
+          }
+          const comp = (prof.components || [])[i];
+          if (!comp) return;
+          pre.classList.add("open");
+          acts.classList.add("open");
+          expand.setAttribute("aria-expanded", "true");
+          const srcsNow = REUSE_SRC[it.id];
+          if (srcsNow && srcsNow[comp.relPath] !== undefined) {
+            pre.textContent = srcsNow[comp.relPath] || "// 源码为空";
+          } else {
+            pre.textContent = "// 正在按需加载组件源码…";
+            ensureReuseSources(it.id, (srcs) => {
+              pre.textContent = srcs[comp.relPath] || "// 未能加载本地源码分片，可点击下方「GitHub 原文件」查看";
+            });
+          }
+          return;
+        }
+
+        const copySrc = e.target.closest("[data-reuse-copysrc]");
+        if (copySrc) {
+          const comp = (prof.components || [])[Number(copySrc.dataset.reuseCopysrc)];
+          if (!comp) return;
+          const srcsNow = REUSE_SRC[it.id];
+          if (srcsNow && srcsNow[comp.relPath]) {
+            reuseCopy(srcsNow[comp.relPath], `已复制 ${comp.basename} 纯净源码`);
+          } else {
+            toast("正在加载源码…");
+            ensureReuseSources(it.id, (srcs) => {
+              if (srcs && srcs[comp.relPath]) reuseCopy(srcs[comp.relPath], `已复制 ${comp.basename} 纯净源码`);
+              else toast("本地源码未命中，请点击 GitHub 原文件查看");
+            });
+          }
+          return;
+        }
+
+        const copySingle = e.target.closest("[data-reuse-copysingle]");
+        if (copySingle) {
+          const comp = (prof.components || [])[Number(copySingle.dataset.reuseCopysingle)];
+          if (comp) copyMigrationWithSources(it, prof, comp);
+          return;
+        }
+      };
+
+      // Compare Overlay Events
+      document.getElementById("btnCloseCompare").onclick = closeCompare;
+      document.getElementById("btnClearCompare").onclick = () => {
+        compareIds = [];
+        savePrefs();
+        render();
+        renderCompare();
+      };
+      document.getElementById("btnFusionPrompt").onclick = () => {
+        const items = compareIds.map((id) => catalog.find((x) => x.id === id)).filter(Boolean);
+        if (items.length < 2) { toast("请至少加入 2 个项目再生成融合 Prompt"); return; }
+        reuseCopy(buildFusionPrompt(items), `已复制 ${items.length} 个项目的融合复刻 Prompt`);
+      };
+      document.getElementById("compareGrid").onclick = (e) => {
+        const sw = e.target.closest("[data-cmp-sw]");
+        if (sw) {
+          const img = document.getElementById("cmp-img-" + sw.dataset.cmpSw);
+          if (img) img.src = sw.dataset.cmpSrc;
+          const col = sw.closest(".cmp-col");
+          if (col) col.querySelectorAll("[data-cmp-sw]").forEach((b) => { b.style.opacity = b === sw ? "1" : "0.62"; });
+          return;
+        }
+        const rm = e.target.closest("[data-rm-cmp]");
+        if (rm) { toggleCompare(rm.dataset.rmCmp); return; }
+        const fav = e.target.closest("[data-cmp-fav]");
+        if (fav) { toggleFavorite(fav.dataset.cmpFav); return; }
+        const cp = e.target.closest("[data-cmp-prompt]");
+        if (cp) {
+          const item = catalog.find((x) => x.id === cp.dataset.cmpPrompt);
+          if (item) reuseCopy(buildUiReplicationPrompt(item), `已复制 ${item.name} 的 AI 复刻 Prompt`);
+        }
+      };
+
+      // Export Sheet Events
+      document.getElementById("btnCloseExport").onclick = () => closeOverlayUi(document.getElementById("exportSheet"));
+      document.getElementById("exportSheet").onclick = (e) => {
+        if (e.target.id === "exportSheet") closeOverlayUi(e.target);
+      };
+      document.getElementById("doExportMd").onclick = exportMarkdown;
+      document.getElementById("doCopyAllPrompt").onclick = () => {
+        const items = getSelectedExportItems();
+        if (!items.length) { toast("当前没有可导出的项目"); return; }
+        const text = items.length >= 2
+          ? buildFusionPrompt(items)
+          : buildUiReplicationPrompt(items[0]);
+        reuseCopy(text, `已复制 ${items.length} 个项目的设计参考规范 Prompt`);
+      };
+      document.getElementById("doExportJson").onclick = () => {
+        download(
+          `specimen-saved-stack-${new Date().toISOString().slice(0, 10)}.json`,
+          JSON.stringify({ favorites, compareIds, exportedAt: new Date().toISOString() }, null, 2),
+          "application/json"
+        );
+        toast("已导出收藏与对比清单 JSON");
+      };
+      document.getElementById("importJson").onchange = (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const d = JSON.parse(r.result);
+            if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("invalid");
+            const validIds = new Set(catalog.map((x) => x.id));
+            if (Array.isArray(d.favorites)) {
+              favorites = [...new Set([...favorites, ...d.favorites.filter((id) => validIds.has(id))])];
+            } else if (d.decisions && typeof d.decisions === "object") {
+              const legacyKeep = Object.entries(d.decisions).filter(([id, v]) => v === "keep" && validIds.has(id)).map(([id]) => id);
+              favorites = [...new Set([...favorites, ...legacyKeep])];
+            }
+            if (Array.isArray(d.compareIds)) {
+              compareIds = [...new Set([...compareIds, ...d.compareIds.filter((id) => validIds.has(id))])].slice(0, 4);
+            }
+            saveFavorites();
+            savePrefs();
+            render();
+            updateExportSummary();
+            toast(`已导入清单（当前收藏 ${favorites.length} 个）`);
+          } catch {
+            toast("JSON 文件格式无效");
+          }
+          e.target.value = "";
+        };
+        r.onerror = () => { toast("读取文件失败"); e.target.value = ""; };
+        r.readAsText(f);
+      };
+
+      // Global Keyboard Navigation (Clean, Non-Destructive, Modifier-Safe)
+      window.addEventListener("keydown", (e) => {
+        trapTab(e);
+        if (e.isComposing) return;
+        const tag = (e.target?.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") {
+          if (e.key === "Escape") e.target.blur();
+          return;
+        }
+
+        const overlayOpen = anyOverlayOpen();
+        if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
+          if (!overlayOpen) { e.preventDefault(); intentInput.focus(); }
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === "/" && !overlayOpen) {
+          e.preventDefault();
+          intentInput.focus();
+          return;
+        }
+
+        const inFocus = document.getElementById("focusOverlay").classList.contains("open");
+
+        if (e.key === "Escape") {
+          const openEl = OVERLAY_IDS.map((id) => document.getElementById(id)).find((el) => el && el.classList.contains("open"));
+          if (openEl) {
+            e.preventDefault();
+            if (openEl.id === "focusOverlay") closeFocus();
+            else if (openEl.id === "compareOverlay") closeCompare();
+            else closeOverlayUi(openEl);
+            return;
+          }
+        }
+
+        if (!inFocus) {
+          if (overlayOpen) return;
+          if (e.key === "f" || e.key === "F") { e.preventDefault(); openFocus(0); }
+          else if (e.key === "c" || e.key === "C") { e.preventDefault(); openCompare(); }
+          return;
+        }
+
+        // Inside Detail Workbench: ArrowLeft / ArrowRight browse cleanly without mutating data!
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          if (ui.focusIdx > 0) { ui.focusIdx--; ui.focusImgIdx = 0; renderFocus(); }
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          if (ui.focusIdx < ui.focusList.length - 1) { ui.focusIdx++; ui.focusImgIdx = 0; renderFocus(); }
+        } else if (e.key === "s" || e.key === "S") {
+          e.preventDefault();
+          const it = ui.focusList[ui.focusIdx];
+          if (it) toggleFavorite(it.id);
+        } else if (e.key === "c" || e.key === "C") {
+          e.preventDefault();
+          const it = ui.focusList[ui.focusIdx];
+          if (it) toggleCompare(it.id);
+        } else if (e.key === "[" || e.key === "]") {
+          const it = ui.focusList[ui.focusIdx];
+          const imgs = it ? orderedImages(it, false) : [];
+          if (imgs.length > 1) {
+            e.preventDefault();
+            ui.focusImgIdx = (ui.focusImgIdx + (e.key === "]" ? 1 : -1) + imgs.length) % imgs.length;
+            renderFocus();
+          }
+        }
+      });
+    }
+
+    async function init() {
+      loadState();
+      loadPrefs();
+      if (Array.isArray(window.CATALOG_DATA)) {
+        catalog = window.CATALOG_DATA;
+      } else {
+        try {
+          const res = await fetch("./data/catalog.json");
+          catalog = await res.json();
+        } catch {
+          document.getElementById("headerMeta").textContent = "未能加载项目目录数据";
+          return;
+        }
+      }
+      bindEvents();
+      applyPrefsToUi();
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>

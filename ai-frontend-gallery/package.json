@@ -1,0 +1,17 @@
+{
+  "name": "ai-frontend-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Specimen · AI-Native Open-Source Frontend Reference & One-Click Code/Prompt Reuse Hub",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "analyze": "node scripts/analyze-reuse.mjs",
+    "clean": "node scripts/clean-for-prod.mjs",
+    "test": "node scripts/test-reuse-panel.mjs",
+    "serve": "python3 -m http.server 8765"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

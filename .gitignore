@@ -1,0 +1,13 @@
+# macOS & Editor
+.DS_Store
+._*
+.idea/
+.vscode/
+
+# Dependencies & local caches
+node_modules/
+ai-frontend-gallery/node_modules/
+ai-frontend-gallery/reuse/
+ai-frontend-gallery/data/reuse-profiles.json
+.test-*
+ai-frontend-gallery/.test-*

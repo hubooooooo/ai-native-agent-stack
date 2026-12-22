@@ -1,0 +1,14 @@
+/index.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/data/catalog.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/data/reuse-profiles.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/data/reuse-sources/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/*
+  Cache-Control: public, max-age=31536000, immutable
